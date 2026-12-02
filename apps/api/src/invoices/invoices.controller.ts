@@ -67,11 +67,7 @@ export class InvoicesController {
     @OrganizationId() organizationId: string,
     @Body() body: CreateInvoiceDto,
   ): Promise<InvoiceResponseDto> {
-    return this.invoicesService.create(
-      session.user.id,
-      organizationId,
-      body,
-    );
+    return this.invoicesService.create(session.user.id, organizationId, body);
   }
 
   @Get()
@@ -90,11 +86,7 @@ export class InvoicesController {
     @OrganizationId() organizationId: string,
     @Query() query: ListInvoicesQueryDto,
   ): Promise<InvoiceListResponseDto> {
-    return this.invoicesService.list(
-      session.user.id,
-      organizationId,
-      query,
-    );
+    return this.invoicesService.list(session.user.id, organizationId, query);
   }
 
   @Get(':id')
@@ -110,11 +102,7 @@ export class InvoicesController {
     @OrganizationId() organizationId: string,
     @Param('id') id: string,
   ): Promise<InvoiceResponseDto> {
-    return this.invoicesService.getById(
-      session.user.id,
-      organizationId,
-      id,
-    );
+    return this.invoicesService.getById(session.user.id, organizationId, id);
   }
 
   @Patch(':id')

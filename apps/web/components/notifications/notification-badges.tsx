@@ -50,7 +50,5 @@ export function NotificationChannelBadge({
 }: {
   channel: NotificationChannel;
 }) {
-  return (
-    <Badge variant="outline">{NOTIFICATION_CHANNEL_LABEL[channel]}</Badge>
-  );
+  return <Badge variant="outline">{NOTIFICATION_CHANNEL_LABEL[channel]}</Badge>;
 }

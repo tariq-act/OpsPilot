@@ -12,12 +12,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 
-export const INVOICE_ITEM_TYPES = [
-  'LABOR',
-  'PARTS',
-  'OTHER',
-  'FEE',
-] as const;
+export const INVOICE_ITEM_TYPES = ['LABOR', 'PARTS', 'OTHER', 'FEE'] as const;
 
 const MONEY_REGEX = /^\d+(\.\d{1,2})?$/;
 const QUANTITY_REGEX = /^\d+(\.\d{1,2})?$/;

@@ -127,9 +127,7 @@ export async function findAutomationRuleById(
 export async function listAutomationRulesForOrganization(
   filter: ListAutomationRulesFilter,
 ): Promise<AutomationRule[]> {
-  const conditions = [
-    eq(automationRule.organizationId, filter.organizationId),
-  ];
+  const conditions = [eq(automationRule.organizationId, filter.organizationId)];
   if (filter.triggerEvent) {
     conditions.push(eq(automationRule.triggerEvent, filter.triggerEvent));
   }
@@ -403,9 +401,7 @@ export async function listDueFollowUpsForAutomation(
       ),
     );
 
-  const organizationIds = [
-    ...new Set(orgs.map((row) => row.organizationId)),
-  ];
+  const organizationIds = [...new Set(orgs.map((row) => row.organizationId))];
   if (organizationIds.length === 0) return [];
 
   return db

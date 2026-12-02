@@ -47,8 +47,7 @@ export class CreatePaymentDto {
   amount!: string;
 
   @IsIn(PAYMENT_METHODS, {
-    message:
-      'Method must be CASH, CARD, BANK_TRANSFER, UPI, ONLINE, or OTHER',
+    message: 'Method must be CASH, CARD, BANK_TRANSFER, UPI, ONLINE, or OTHER',
   })
   method!: (typeof PAYMENT_METHODS)[number];
 

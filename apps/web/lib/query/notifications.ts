@@ -59,10 +59,7 @@ function cacheNotification(
 export const notificationQueries = {
   list: (organizationId: string, query?: ListNotificationsQuery) =>
     queryOptions({
-      queryKey: queryKeys.notifications.list(
-        organizationId,
-        filtersKey(query),
-      ),
+      queryKey: queryKeys.notifications.list(organizationId, filtersKey(query)),
       queryFn: () => listNotifications(organizationId, query),
       enabled: Boolean(organizationId),
     }),
@@ -85,8 +82,7 @@ export function useNotificationsQuery(
     (data) => data.notifications.length === 0,
   );
   const attentionCount = (result.data?.notifications ?? []).filter(
-    (notification) =>
-      ATTENTION_NOTIFICATION_STATUSES.has(notification.status),
+    (notification) => ATTENTION_NOTIFICATION_STATUSES.has(notification.status),
   ).length;
 
   return {

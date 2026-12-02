@@ -74,7 +74,9 @@ export type InvoiceTotals = {
   amountDue: string;
 };
 
-export function calculateInvoiceTotals(input: InvoiceTotalsInput): InvoiceTotals {
+export function calculateInvoiceTotals(
+  input: InvoiceTotalsInput,
+): InvoiceTotals {
   const subtotalCents = input.lineAmountsCents.reduce(
     (sum, amount) => sum + amount,
     0n,

@@ -245,8 +245,7 @@ export class FollowUpsService {
     ) {
       throw new ForbiddenException({
         statusCode: 403,
-        message:
-          'Only owners, admins, and dispatchers can manage follow-ups',
+        message: 'Only owners, admins, and dispatchers can manage follow-ups',
         error: 'Forbidden',
       });
     }

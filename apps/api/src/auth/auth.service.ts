@@ -48,9 +48,7 @@ type AuthAction = 'signup' | 'login';
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
 
-  constructor(
-    private readonly betterAuth: BetterAuthService<typeof auth>,
-  ) {}
+  constructor(private readonly betterAuth: BetterAuthService<typeof auth>) {}
 
   async signUp(
     dto: SignUpDto,
@@ -75,11 +73,7 @@ export class AuthService {
     }
   }
 
-  async login(
-    dto: LoginDto,
-    req: Request,
-    res: Response,
-  ): Promise<AuthResult> {
+  async login(dto: LoginDto, req: Request, res: Response): Promise<AuthResult> {
     try {
       const { headers, response } = await this.betterAuth.api.signInEmail({
         body: {

@@ -36,11 +36,7 @@ import type { TechnicianStatus } from "@/lib/types";
 const ALL = "all";
 const PAGE_SIZE = 20;
 
-const STATUS_OPTIONS: TechnicianStatus[] = [
-  "ACTIVE",
-  "INACTIVE",
-  "SUSPENDED",
-];
+const STATUS_OPTIONS: TechnicianStatus[] = ["ACTIVE", "INACTIVE", "SUSPENDED"];
 
 export function TechnicianList() {
   const { current } = useOrg();
@@ -49,8 +45,7 @@ export function TechnicianList() {
   const searchParams = useSearchParams();
 
   const status = (searchParams.get("status") ?? ALL) as
-    | TechnicianStatus
-    | typeof ALL;
+    TechnicianStatus | typeof ALL;
   const search = searchParams.get("q") ?? "";
   const pageParam = Number(searchParams.get("page") ?? "1");
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;

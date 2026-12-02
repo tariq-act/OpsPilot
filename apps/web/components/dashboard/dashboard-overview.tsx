@@ -308,13 +308,10 @@ function DashboardData({
   const paidAmount = sumMoneyStrings(
     activeInvoices.map((invoice) => invoice.amountPaid),
   );
-  const billingCurrency =
-    invoicesQuery.invoices[0]?.currency ?? "USD";
+  const billingCurrency = invoicesQuery.invoices[0]?.currency ?? "USD";
   const recentPaidInvoices = [...invoicesQuery.invoices]
     .filter(
-      (invoice) =>
-        invoice.status !== "VOID" &&
-        Number(invoice.amountPaid) > 0,
+      (invoice) => invoice.status !== "VOID" && Number(invoice.amountPaid) > 0,
     )
     .sort((a, b) => {
       const aTime = Date.parse(a.paidAt ?? a.updatedAt);
@@ -697,9 +694,7 @@ function BillingSection({
               </p>
             </div>
             <div className="rounded-xl border border-border bg-background p-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                Paid
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">Paid</p>
               <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
                 {formatMoney(paidAmount, currency)}
               </p>

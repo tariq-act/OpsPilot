@@ -10,11 +10,7 @@ import {
   ValidateIf,
 } from 'class-validator';
 
-export const TECHNICIAN_STATUSES = [
-  'ACTIVE',
-  'INACTIVE',
-  'SUSPENDED',
-] as const;
+export const TECHNICIAN_STATUSES = ['ACTIVE', 'INACTIVE', 'SUSPENDED'] as const;
 
 function trimString({ value }: { value: unknown }): unknown {
   return typeof value === 'string' ? value.trim() : value;

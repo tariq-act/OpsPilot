@@ -3,14 +3,9 @@ import {
   LuCreditCard,
   LuMapPinned,
   LuUserRoundCheck,
-} from "react-icons/lu"
+} from "react-icons/lu";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const pipeline = [
   {
@@ -37,7 +32,7 @@ const pipeline = [
     icon: LuCreditCard,
     tone: "bg-warning/15 text-warning-emphasis",
   },
-] as const
+] as const;
 
 export function LoginPanel() {
   return (
@@ -60,7 +55,7 @@ export function LoginPanel() {
         </CardHeader>
         <CardContent className="flex flex-col gap-3 pt-4">
           {pipeline.map((item) => {
-            const Icon = item.icon
+            const Icon = item.icon;
             return (
               <div
                 key={item.label}
@@ -80,7 +75,7 @@ export function LoginPanel() {
                   {item.count}
                 </span>
               </div>
-            )
+            );
           })}
         </CardContent>
       </Card>
@@ -100,5 +95,5 @@ export function LoginPanel() {
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -43,9 +43,7 @@ export function AutomationTriggerBadge({
 }: {
   trigger: AutomationTrigger;
 }) {
-  return (
-    <Badge variant="secondary">{AUTOMATION_TRIGGER_LABEL[trigger]}</Badge>
-  );
+  return <Badge variant="secondary">{AUTOMATION_TRIGGER_LABEL[trigger]}</Badge>;
 }
 
 export function AutomationActionBadge({
@@ -54,9 +52,7 @@ export function AutomationActionBadge({
   actionType: AutomationActionType;
 }) {
   return (
-    <Badge variant="outline">
-      {AUTOMATION_ACTION_TYPE_LABEL[actionType]}
-    </Badge>
+    <Badge variant="outline">{AUTOMATION_ACTION_TYPE_LABEL[actionType]}</Badge>
   );
 }
 

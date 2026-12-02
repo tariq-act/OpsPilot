@@ -62,10 +62,10 @@ export function AuditLogList() {
   const searchParams = useSearchParams();
 
   const actorUserId = searchParams.get("actorUserId") ?? ALL;
-  const action = (searchParams.get("action") ?? ALL) as AuditAction | typeof ALL;
+  const action = (searchParams.get("action") ?? ALL) as
+    AuditAction | typeof ALL;
   const entityType = (searchParams.get("entityType") ?? ALL) as
-    | AuditEntityType
-    | typeof ALL;
+    AuditEntityType | typeof ALL;
   const entityId = searchParams.get("entityId") ?? "";
   const fromDateParam = searchParams.get("fromDate") ?? "";
   const toDateParam = searchParams.get("toDate") ?? "";
@@ -121,9 +121,7 @@ export function AuditLogList() {
 
   function actorLabel(actorUserIdValue: string | null | undefined): string {
     if (!actorUserIdValue) return "System";
-    return (
-      actorNameById.get(actorUserIdValue) ?? shortId(actorUserIdValue)
-    );
+    return actorNameById.get(actorUserIdValue) ?? shortId(actorUserIdValue);
   }
 
   function updateParams(patch: Record<string, string>) {
@@ -205,9 +203,7 @@ export function AuditLogList() {
             disabled={logsQuery.server.isFetching}
           >
             <LuRefreshCw
-              className={cn(
-                logsQuery.server.isFetching && "animate-spin",
-              )}
+              className={cn(logsQuery.server.isFetching && "animate-spin")}
               aria-hidden="true"
             />
             Refresh
@@ -245,9 +241,7 @@ export function AuditLogList() {
             <Label>Action</Label>
             <Select
               value={action}
-              onValueChange={(value) =>
-                updateParams({ action: value ?? ALL })
-              }
+              onValueChange={(value) => updateParams({ action: value ?? ALL })}
             >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="All actions" />
@@ -328,9 +322,7 @@ export function AuditLogList() {
             type="button"
             variant="outline"
             size="sm"
-            onClick={() =>
-              updateParams({ entityId: entityIdDraft.trim() })
-            }
+            onClick={() => updateParams({ entityId: entityIdDraft.trim() })}
           >
             Apply filters
           </Button>
@@ -355,10 +347,7 @@ export function AuditLogList() {
       ) : logsQuery.server.isError ? (
         <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center">
           <p role="alert" className="text-sm text-destructive">
-            {toUserErrorMessage(
-              logsQuery.error,
-              "Unable to load audit logs.",
-            )}
+            {toUserErrorMessage(logsQuery.error, "Unable to load audit logs.")}
           </p>
           <button
             type="button"

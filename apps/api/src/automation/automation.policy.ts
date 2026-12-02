@@ -48,11 +48,7 @@ export const PERMITTED_ACTIONS: Record<
   AutomationTrigger,
   readonly AutomationActionType[]
 > = {
-  JOB_COMPLETED: [
-    'CREATE_INVOICE',
-    'SEND_NOTIFICATION',
-    'SCHEDULE_FOLLOW_UP',
-  ],
+  JOB_COMPLETED: ['CREATE_INVOICE', 'SEND_NOTIFICATION', 'SCHEDULE_FOLLOW_UP'],
   INVOICE_SENT: [
     'SEND_NOTIFICATION',
     'SCHEDULE_FOLLOW_UP',
@@ -62,10 +58,7 @@ export const PERMITTED_ACTIONS: Record<
   FOLLOW_UP_DUE: ['SEND_NOTIFICATION', 'SEND_PAYMENT_REMINDER'],
 };
 
-export const CONDITION_FIELDS: Record<
-  AutomationTrigger,
-  readonly string[]
-> = {
+export const CONDITION_FIELDS: Record<AutomationTrigger, readonly string[]> = {
   JOB_COMPLETED: ['customerId', 'jobId'],
   INVOICE_SENT: ['customerId', 'jobId', 'invoiceId', 'currency'],
   PAYMENT_RECEIVED: [
@@ -96,9 +89,7 @@ const TRIGGERS = new Set<string>([
   'FOLLOW_UP_DUE',
 ]);
 
-export function isAutomationTrigger(
-  value: string,
-): value is AutomationTrigger {
+export function isAutomationTrigger(value: string): value is AutomationTrigger {
   return TRIGGERS.has(value);
 }
 
@@ -193,7 +184,10 @@ export function ruleConfigError(
   if (!isAutomationTrigger(triggerEvent)) {
     return 'Trigger must be JOB_COMPLETED, INVOICE_SENT, PAYMENT_RECEIVED, or FOLLOW_UP_DUE';
   }
-  if (!conditions || (conditions.match !== 'all' && conditions.match !== 'any')) {
+  if (
+    !conditions ||
+    (conditions.match !== 'all' && conditions.match !== 'any')
+  ) {
     return 'Conditions match must be all or any';
   }
   if (!Array.isArray(conditions.rules)) {

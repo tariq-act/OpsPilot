@@ -61,9 +61,7 @@ function emptyToUndefined({ value }: { value: unknown }): unknown {
 }
 
 @ValidatorConstraint({ name: 'automationActionShape', async: false })
-export class AutomationActionShapeConstraint
-  implements ValidatorConstraintInterface
-{
+export class AutomationActionShapeConstraint implements ValidatorConstraintInterface {
   validate(_value: unknown, args: ValidationArguments): boolean {
     return actionShapeError(args.object as AutomationAction) === null;
   }
@@ -77,9 +75,7 @@ export class AutomationActionShapeConstraint
 }
 
 @ValidatorConstraint({ name: 'automationRuleConfig', async: false })
-export class AutomationRuleConfigConstraint
-  implements ValidatorConstraintInterface
-{
+export class AutomationRuleConfigConstraint implements ValidatorConstraintInterface {
   validate(_value: unknown, args: ValidationArguments): boolean {
     const dto = args.object as {
       triggerEvent?: string;

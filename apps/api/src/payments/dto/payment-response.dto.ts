@@ -1,7 +1,4 @@
-import type {
-  PaymentMethod,
-  PaymentStatus,
-} from '../../db/schema/payment.js';
+import type { PaymentMethod, PaymentStatus } from '../../db/schema/payment.js';
 
 export class PaymentDto {
   id!: string;

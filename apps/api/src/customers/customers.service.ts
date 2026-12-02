@@ -340,8 +340,7 @@ export class CustomersService {
     if (!isCustomerManagerRole(membership.role)) {
       throw new ForbiddenException({
         statusCode: 403,
-        message:
-          'Only owners, admins, and dispatchers can manage customers',
+        message: 'Only owners, admins, and dispatchers can manage customers',
         error: 'Forbidden',
       });
     }

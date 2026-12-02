@@ -17,9 +17,7 @@ import {
 import { AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from '../audit.actions.js';
 
 @ValidatorConstraint({ name: 'auditDateRangeOrder', async: false })
-export class AuditDateRangeOrderConstraint
-  implements ValidatorConstraintInterface
-{
+export class AuditDateRangeOrderConstraint implements ValidatorConstraintInterface {
   validate(_value: unknown, args: ValidationArguments): boolean {
     const dto = args.object as { fromDate?: string; toDate?: string };
     if (!dto.fromDate || !dto.toDate) return true;

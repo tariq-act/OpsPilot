@@ -94,10 +94,6 @@ export class NotificationsController {
     @OrganizationId() organizationId: string,
     @Param('id') id: string,
   ): Promise<NotificationResponseDto> {
-    return this.notificationsService.retry(
-      session.user.id,
-      organizationId,
-      id,
-    );
+    return this.notificationsService.retry(session.user.id, organizationId, id);
   }
 }

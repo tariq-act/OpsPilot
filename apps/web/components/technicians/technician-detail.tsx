@@ -252,9 +252,7 @@ export function TechnicianDetail({ id }: { id: string }) {
               onClick={() => void confirmDeactivate()}
               disabled={deactivateMutation.isPending}
             >
-              {deactivateMutation.isPending
-                ? "Deactivating…"
-                : "Deactivate"}
+              {deactivateMutation.isPending ? "Deactivating…" : "Deactivate"}
             </Button>
           </DialogFooter>
         </DialogContent>

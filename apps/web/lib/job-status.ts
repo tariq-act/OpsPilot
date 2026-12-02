@@ -62,9 +62,7 @@ export const JOB_PRIORITY_LABEL: Record<JobPriority, string> = {
 };
 
 /** Primary next action label for the current status (non-cancel). */
-export function getPrimaryJobActionLabel(
-  status: JobStatus,
-): string | null {
+export function getPrimaryJobActionLabel(status: JobStatus): string | null {
   switch (status) {
     case "DRAFT":
       return "Schedule job";

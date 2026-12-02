@@ -63,7 +63,8 @@ export function AutomationDetail({ id }: { id: string }) {
   });
 
   const activateMutation = useActivateAutomationRuleMutation(organizationId);
-  const deactivateMutation = useDeactivateAutomationRuleMutation(organizationId);
+  const deactivateMutation =
+    useDeactivateAutomationRuleMutation(organizationId);
 
   const [actionError, setActionError] = useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = useState<string | null>(null);
@@ -71,8 +72,7 @@ export function AutomationDetail({ id }: { id: string }) {
   const [activateOpen, setActivateOpen] = useState(false);
   const [deactivateOpen, setDeactivateOpen] = useState(false);
 
-  const pending =
-    activateMutation.isPending || deactivateMutation.isPending;
+  const pending = activateMutation.isPending || deactivateMutation.isPending;
 
   async function confirmActivate() {
     setActionError(null);
@@ -476,7 +476,10 @@ export function AutomationDetail({ id }: { id: string }) {
 }
 
 function ActionDetails({ action }: { action: AutomationAction }) {
-  if (action.type === "SEND_NOTIFICATION" || action.type === "SEND_PAYMENT_REMINDER") {
+  if (
+    action.type === "SEND_NOTIFICATION" ||
+    action.type === "SEND_PAYMENT_REMINDER"
+  ) {
     return (
       <p className="mt-2 text-sm text-muted-foreground">
         Channel:{" "}

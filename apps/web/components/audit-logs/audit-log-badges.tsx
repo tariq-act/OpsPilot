@@ -11,7 +11,9 @@ export function AuditActionBadge({ action }: { action: string }) {
   return (
     <Badge
       variant={failure ? "destructive" : "secondary"}
-      className={cn(!failure && "bg-primary/10 text-primary hover:bg-primary/10")}
+      className={cn(
+        !failure && "bg-primary/10 text-primary hover:bg-primary/10",
+      )}
     >
       {getAuditActionLabel(action)}
     </Badge>
@@ -19,7 +21,5 @@ export function AuditActionBadge({ action }: { action: string }) {
 }
 
 export function AuditEntityTypeBadge({ entityType }: { entityType: string }) {
-  return (
-    <Badge variant="outline">{getAuditEntityTypeLabel(entityType)}</Badge>
-  );
+  return <Badge variant="outline">{getAuditEntityTypeLabel(entityType)}</Badge>;
 }

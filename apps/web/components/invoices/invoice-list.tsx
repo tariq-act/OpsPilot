@@ -60,8 +60,7 @@ export function InvoiceList() {
   const searchParams = useSearchParams();
 
   const status = (searchParams.get("status") ?? ALL) as
-    | InvoiceStatus
-    | typeof ALL;
+    InvoiceStatus | typeof ALL;
   const customerId = searchParams.get("customerId") ?? ALL;
   const jobId = searchParams.get("jobId") ?? "";
   const fromDateParam = searchParams.get("fromDate") ?? "";
@@ -299,8 +298,7 @@ export function InvoiceList() {
       ) : invoicesQuery.server.isError ? (
         <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center">
           <p role="alert" className="text-sm text-destructive">
-            {invoicesQuery.server.error?.message ??
-              "Unable to load invoices."}
+            {invoicesQuery.server.error?.message ?? "Unable to load invoices."}
           </p>
           <button
             type="button"
@@ -312,7 +310,9 @@ export function InvoiceList() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-10 text-center">
-          <p className="text-sm font-medium text-foreground">No invoices found</p>
+          <p className="text-sm font-medium text-foreground">
+            No invoices found
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Create an invoice from a completed job to get started.
           </p>
@@ -369,9 +369,7 @@ export function InvoiceList() {
                   <TableCell>
                     {formatMoney(invoice.total, invoice.currency)}
                   </TableCell>
-                  <TableCell>
-                    {formatDate(invoice.dueAt, timeZone)}
-                  </TableCell>
+                  <TableCell>{formatDate(invoice.dueAt, timeZone)}</TableCell>
                   <TableCell>
                     <InvoiceStatusBadge status={invoice.status} />
                   </TableCell>
@@ -393,9 +391,7 @@ export function InvoiceList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage <= 1}
-                  onClick={() =>
-                    updateParams({ page: String(safePage - 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage - 1) })}
                 >
                   Previous
                 </Button>
@@ -404,9 +400,7 @@ export function InvoiceList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage >= totalPages}
-                  onClick={() =>
-                    updateParams({ page: String(safePage + 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage + 1) })}
                 >
                   Next
                 </Button>

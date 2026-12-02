@@ -12,22 +12,19 @@ import {
 import type { AnalyticsDateRangeQuery, RevenueTrendPeriod } from "@/lib/types";
 
 export type AnalyticsRangePreset =
-  | "all"
-  | "today"
-  | "week"
-  | "month"
-  | "last_month"
-  | "custom";
+  "all" | "today" | "week" | "month" | "last_month" | "custom";
 
-export const ANALYTICS_RANGE_PRESET_LABEL: Record<AnalyticsRangePreset, string> =
-  {
-    all: "All time",
-    today: "Today",
-    week: "This week",
-    month: "This month",
-    last_month: "Last month",
-    custom: "Custom range",
-  };
+export const ANALYTICS_RANGE_PRESET_LABEL: Record<
+  AnalyticsRangePreset,
+  string
+> = {
+  all: "All time",
+  today: "Today",
+  week: "This week",
+  month: "This month",
+  last_month: "Last month",
+  custom: "Custom range",
+};
 
 export const ANALYTICS_RANGE_PRESETS = Object.keys(
   ANALYTICS_RANGE_PRESET_LABEL,
@@ -92,7 +89,10 @@ export function suggestPeriodForPreset(
 }
 
 /** Last N days helper for empty custom defaults. */
-export function lastDaysRange(days: number, now = new Date()): AnalyticsDateRangeQuery {
+export function lastDaysRange(
+  days: number,
+  now = new Date(),
+): AnalyticsDateRangeQuery {
   return {
     fromDate: toIso(startOfDay(subDays(now, days - 1))),
     toDate: toIso(endOfDay(now)),

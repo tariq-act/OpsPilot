@@ -1,4 +1,9 @@
-import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  OnModuleDestroy,
+  OnModuleInit,
+} from '@nestjs/common';
 import { listDueFollowUpsForAutomation } from '../db/queries/index.js';
 import { AutomationExecutorService } from './automation-executor.service.js';
 import { AutomationIngressService } from './automation-ingress.service.js';

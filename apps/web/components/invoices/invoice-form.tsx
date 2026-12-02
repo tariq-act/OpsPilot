@@ -206,7 +206,9 @@ export function InvoiceCreateForm() {
       ) : null}
 
       <section className="rounded-2xl border border-border bg-card p-5">
-        <h2 className="text-sm font-semibold text-foreground">Job & customer</h2>
+        <h2 className="text-sm font-semibold text-foreground">
+          Job & customer
+        </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-2">
             <Label>Completed job</Label>
@@ -360,10 +362,7 @@ export function InvoiceCreateForm() {
                 <div>
                   <p className="text-xs text-muted-foreground">Est. amount</p>
                   <p className="text-sm font-medium">
-                    {formatMoney(
-                      previewLineAmount(line).toFixed(2),
-                      currency,
-                    )}
+                    {formatMoney(previewLineAmount(line).toFixed(2), currency)}
                   </p>
                 </div>
                 {lines.length > 1 ? (

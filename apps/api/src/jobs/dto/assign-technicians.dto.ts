@@ -18,7 +18,9 @@ function trimString({ value }: { value: unknown }): unknown {
 export class AssignTechniciansDto {
   @IsArray({ message: 'technicianIds must be an array' })
   @ArrayMinSize(1, { message: 'At least one technician id is required' })
-  @ArrayMaxSize(50, { message: 'At most 50 technicians can be assigned at once' })
+  @ArrayMaxSize(50, {
+    message: 'At most 50 technicians can be assigned at once',
+  })
   @ArrayUnique({ message: 'technicianIds must be unique' })
   @IsString({ each: true, message: 'Each technician id must be a string' })
   @MinLength(1, {
@@ -31,9 +33,7 @@ export class AssignTechniciansDto {
   })
   @Transform(({ value }: { value: unknown }) => {
     if (!Array.isArray(value)) return value;
-    return value.map((item) =>
-      typeof item === 'string' ? item.trim() : item,
-    );
+    return value.map((item) => (typeof item === 'string' ? item.trim() : item));
   })
   technicianIds!: string[];
 

@@ -2,94 +2,52 @@
   "version": "8",
   "dialect": "postgres",
   "id": "47942f88-a81e-4369-a73c-a68603e574dc",
-  "prevIds": [
-    "a66f9c66-42c7-4922-a74d-198ef736b372"
-  ],
+  "prevIds": ["a66f9c66-42c7-4922-a74d-198ef736b372"],
   "ddl": [
     {
-      "values": [
-        "OWNER",
-        "ADMIN",
-        "DISPATCHER",
-        "TECHNICIAN"
-      ],
+      "values": ["OWNER", "ADMIN", "DISPATCHER", "TECHNICIAN"],
       "name": "organization_member_role",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "ACTIVE",
-        "INVITED",
-        "SUSPENDED"
-      ],
+      "values": ["ACTIVE", "INVITED", "SUSPENDED"],
       "name": "organization_member_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "ACCEPTED",
-        "EXPIRED",
-        "REVOKED"
-      ],
+      "values": ["PENDING", "ACCEPTED", "EXPIRED", "REVOKED"],
       "name": "organization_invitation_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "ACTIVE",
-        "INACTIVE"
-      ],
+      "values": ["ACTIVE", "INACTIVE"],
       "name": "customer_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "LOW",
-        "MEDIUM",
-        "HIGH",
-        "URGENT"
-      ],
+      "values": ["LOW", "MEDIUM", "HIGH", "URGENT"],
       "name": "service_request_priority",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PHONE",
-        "EMAIL",
-        "WEBSITE",
-        "WALK_IN",
-        "WHATSAPP",
-        "OTHER"
-      ],
+      "values": ["PHONE", "EMAIL", "WEBSITE", "WALK_IN", "WHATSAPP", "OTHER"],
       "name": "service_request_source",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "NEW",
-        "IN_REVIEW",
-        "ACCEPTED",
-        "REJECTED",
-        "CANCELLED"
-      ],
+      "values": ["NEW", "IN_REVIEW", "ACCEPTED", "REJECTED", "CANCELLED"],
       "name": "service_request_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "LOW",
-        "MEDIUM",
-        "HIGH",
-        "URGENT"
-      ],
+      "values": ["LOW", "MEDIUM", "HIGH", "URGENT"],
       "name": "job_priority",
       "entityType": "enums",
       "schema": "public"
@@ -109,100 +67,55 @@
       "schema": "public"
     },
     {
-      "values": [
-        "ACTIVE",
-        "INACTIVE",
-        "SUSPENDED"
-      ],
+      "values": ["ACTIVE", "INACTIVE", "SUSPENDED"],
       "name": "technician_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "ASSIGNED",
-        "RELEASED",
-        "CANCELLED"
-      ],
+      "values": ["ASSIGNED", "RELEASED", "CANCELLED"],
       "name": "job_assignment_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "BEFORE",
-        "AFTER",
-        "OTHER"
-      ],
+      "values": ["BEFORE", "AFTER", "OTHER"],
       "name": "job_photo_kind",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "STATUS_CHANGED",
-        "NOTE_ADDED",
-        "PHOTO_UPLOADED",
-        "COMPLETED"
-      ],
+      "values": ["STATUS_CHANGED", "NOTE_ADDED", "PHOTO_UPLOADED", "COMPLETED"],
       "name": "job_activity_action",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "LABOR",
-        "PARTS",
-        "OTHER",
-        "FEE"
-      ],
+      "values": ["LABOR", "PARTS", "OTHER", "FEE"],
       "name": "invoice_item_type",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "DRAFT",
-        "SENT",
-        "PARTIALLY_PAID",
-        "PAID",
-        "OVERDUE",
-        "VOID"
-      ],
+      "values": ["DRAFT", "SENT", "PARTIALLY_PAID", "PAID", "OVERDUE", "VOID"],
       "name": "invoice_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "CASH",
-        "CARD",
-        "BANK_TRANSFER",
-        "UPI",
-        "ONLINE",
-        "OTHER"
-      ],
+      "values": ["CASH", "CARD", "BANK_TRANSFER", "UPI", "ONLINE", "OTHER"],
       "name": "payment_method",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "SUCCEEDED",
-        "FAILED",
-        "REFUNDED"
-      ],
+      "values": ["PENDING", "SUCCEEDED", "FAILED", "REFUNDED"],
       "name": "payment_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "EMAIL",
-        "SMS",
-        "WHATSAPP"
-      ],
+      "values": ["EMAIL", "SMS", "WHATSAPP"],
       "name": "notification_channel",
       "entityType": "enums",
       "schema": "public"
@@ -223,43 +136,25 @@
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "PROCESSING",
-        "SENT",
-        "FAILED"
-      ],
+      "values": ["PENDING", "PROCESSING", "SENT", "FAILED"],
       "name": "notification_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "SCHEDULED",
-        "COMPLETED",
-        "CANCELLED"
-      ],
+      "values": ["PENDING", "SCHEDULED", "COMPLETED", "CANCELLED"],
       "name": "follow_up_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "FEEDBACK",
-        "MAINTENANCE_REMINDER"
-      ],
+      "values": ["FEEDBACK", "MAINTENANCE_REMINDER"],
       "name": "follow_up_type",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "RUNNING",
-        "SUCCEEDED",
-        "FAILED"
-      ],
+      "values": ["PENDING", "RUNNING", "SUCCEEDED", "FAILED"],
       "name": "automation_execution_status",
       "entityType": "enums",
       "schema": "public"
@@ -5193,14 +5088,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "account_user_id_user_id_fkey",
@@ -5210,14 +5101,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "session_user_id_user_id_fkey",
@@ -5227,14 +5114,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "organization_member_organization_id_organization_id_fkey",
@@ -5244,14 +5127,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "organization_member_user_id_user_id_fkey",
@@ -5261,14 +5140,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "organization_invitation_organization_id_organization_id_fkey",
@@ -5278,14 +5153,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "invited_by_user_id"
-      ],
+      "columns": ["invited_by_user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "organization_invitation_invited_by_user_id_user_id_fkey",
@@ -5295,14 +5166,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "accepted_user_id"
-      ],
+      "columns": ["accepted_user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "name": "organization_invitation_accepted_user_id_user_id_fkey",
@@ -5312,14 +5179,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "customer_organization_id_organization_id_fkey",
@@ -5329,14 +5192,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "service_request_organization_id_organization_id_fkey",
@@ -5346,14 +5205,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "customer_id"
-      ],
+      "columns": ["customer_id"],
       "schemaTo": "public",
       "tableTo": "customer",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "service_request_customer_id_customer_id_fkey",
@@ -5363,14 +5218,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "service_request_created_by_user_id_fkey",
@@ -5380,14 +5231,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_organization_id_organization_id_fkey",
@@ -5397,14 +5244,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "customer_id"
-      ],
+      "columns": ["customer_id"],
       "schemaTo": "public",
       "tableTo": "customer",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_customer_id_customer_id_fkey",
@@ -5414,14 +5257,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "request_id"
-      ],
+      "columns": ["request_id"],
       "schemaTo": "public",
       "tableTo": "service_request",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "job_request_id_service_request_id_fkey",
@@ -5431,14 +5270,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_created_by_user_id_fkey",
@@ -5448,14 +5283,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "technician_organization_id_organization_id_fkey",
@@ -5465,14 +5296,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "technician_user_id_user_id_fkey",
@@ -5482,14 +5309,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_assignment_organization_id_organization_id_fkey",
@@ -5499,14 +5322,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "job_id"
-      ],
+      "columns": ["job_id"],
       "schemaTo": "public",
       "tableTo": "job",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_assignment_job_id_job_id_fkey",
@@ -5516,14 +5335,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "technician_id"
-      ],
+      "columns": ["technician_id"],
       "schemaTo": "public",
       "tableTo": "technician",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "job_assignment_technician_id_technician_id_fkey",
@@ -5533,14 +5348,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "assigned_by"
-      ],
+      "columns": ["assigned_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_assignment_assigned_by_user_id_fkey",
@@ -5550,14 +5361,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_note_organization_id_organization_id_fkey",
@@ -5567,14 +5374,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "job_id"
-      ],
+      "columns": ["job_id"],
       "schemaTo": "public",
       "tableTo": "job",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_note_job_id_job_id_fkey",
@@ -5584,14 +5387,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_note_created_by_user_id_fkey",
@@ -5601,14 +5400,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_photo_organization_id_organization_id_fkey",
@@ -5618,14 +5413,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "job_id"
-      ],
+      "columns": ["job_id"],
       "schemaTo": "public",
       "tableTo": "job",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_photo_job_id_job_id_fkey",
@@ -5635,14 +5426,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "uploaded_by"
-      ],
+      "columns": ["uploaded_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_photo_uploaded_by_user_id_fkey",
@@ -5652,14 +5439,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_activity_organization_id_organization_id_fkey",
@@ -5669,14 +5452,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "job_id"
-      ],
+      "columns": ["job_id"],
       "schemaTo": "public",
       "tableTo": "job",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_activity_job_id_job_id_fkey",
@@ -5686,14 +5465,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "actor_user_id"
-      ],
+      "columns": ["actor_user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "job_activity_actor_user_id_user_id_fkey",
@@ -5703,14 +5478,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "invoice_organization_id_organization_id_fkey",
@@ -5720,14 +5491,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "customer_id"
-      ],
+      "columns": ["customer_id"],
       "schemaTo": "public",
       "tableTo": "customer",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "invoice_customer_id_customer_id_fkey",
@@ -5737,14 +5504,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "job_id"
-      ],
+      "columns": ["job_id"],
       "schemaTo": "public",
       "tableTo": "job",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "invoice_job_id_job_id_fkey",
@@ -5754,14 +5517,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "invoice_created_by_user_id_fkey",
@@ -5771,14 +5530,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "invoice_id"
-      ],
+      "columns": ["invoice_id"],
       "schemaTo": "public",
       "tableTo": "invoice",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "invoice_item_invoice_id_invoice_id_fkey",
@@ -5788,14 +5543,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "payment_organization_id_organization_id_fkey",
@@ -5805,14 +5556,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "customer_id"
-      ],
+      "columns": ["customer_id"],
       "schemaTo": "public",
       "tableTo": "customer",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "payment_customer_id_customer_id_fkey",
@@ -5822,14 +5569,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "invoice_id"
-      ],
+      "columns": ["invoice_id"],
       "schemaTo": "public",
       "tableTo": "invoice",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "payment_invoice_id_invoice_id_fkey",
@@ -5839,14 +5582,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "customer_notification_organization_id_organization_id_fkey",
@@ -5856,14 +5595,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "customer_id"
-      ],
+      "columns": ["customer_id"],
       "schemaTo": "public",
       "tableTo": "customer",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "customer_notification_customer_id_customer_id_fkey",
@@ -5873,14 +5608,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "customer_follow_up_organization_id_organization_id_fkey",
@@ -5890,14 +5621,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "customer_id"
-      ],
+      "columns": ["customer_id"],
       "schemaTo": "public",
       "tableTo": "customer",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "customer_follow_up_customer_id_customer_id_fkey",
@@ -5907,14 +5634,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "job_id"
-      ],
+      "columns": ["job_id"],
       "schemaTo": "public",
       "tableTo": "job",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "name": "customer_follow_up_job_id_job_id_fkey",
@@ -5924,14 +5647,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "customer_follow_up_created_by_user_id_fkey",
@@ -5941,14 +5660,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "automation_execution_organization_id_organization_id_fkey",
@@ -5958,14 +5673,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "rule_id"
-      ],
+      "columns": ["rule_id"],
       "schemaTo": "public",
       "tableTo": "automation_rule",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "automation_execution_rule_id_automation_rule_id_fkey",
@@ -5975,14 +5686,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "organization_id"
-      ],
+      "columns": ["organization_id"],
       "schemaTo": "public",
       "tableTo": "organization",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "automation_rule_organization_id_organization_id_fkey",
@@ -5992,14 +5699,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "name": "automation_rule_created_by_user_id_fkey",
@@ -6008,9 +5711,7 @@
       "table": "automation_rule"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "account_pkey",
       "schema": "public",
@@ -6018,9 +5719,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "session_pkey",
       "schema": "public",
@@ -6028,9 +5727,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "user_pkey",
       "schema": "public",
@@ -6038,9 +5735,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "verification_pkey",
       "schema": "public",
@@ -6048,9 +5743,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "organization_pkey",
       "schema": "public",
@@ -6058,9 +5751,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "organization_member_pkey",
       "schema": "public",
@@ -6068,9 +5759,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "organization_invitation_pkey",
       "schema": "public",
@@ -6078,9 +5767,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "customer_pkey",
       "schema": "public",
@@ -6088,9 +5775,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "service_request_pkey",
       "schema": "public",
@@ -6098,9 +5783,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "job_pkey",
       "schema": "public",
@@ -6108,9 +5791,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "technician_pkey",
       "schema": "public",
@@ -6118,9 +5799,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "job_assignment_pkey",
       "schema": "public",
@@ -6128,9 +5807,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "job_note_pkey",
       "schema": "public",
@@ -6138,9 +5815,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "job_photo_pkey",
       "schema": "public",
@@ -6148,9 +5823,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "job_activity_pkey",
       "schema": "public",
@@ -6158,9 +5831,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "invoice_pkey",
       "schema": "public",
@@ -6168,9 +5839,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "invoice_item_pkey",
       "schema": "public",
@@ -6178,9 +5847,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "payment_pkey",
       "schema": "public",
@@ -6188,9 +5855,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "customer_notification_pkey",
       "schema": "public",
@@ -6198,9 +5863,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "customer_follow_up_pkey",
       "schema": "public",
@@ -6208,9 +5871,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "automation_execution_pkey",
       "schema": "public",
@@ -6218,9 +5879,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "automation_rule_pkey",
       "schema": "public",
@@ -6229,10 +5888,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "organization_id",
-        "user_id"
-      ],
+      "columns": ["organization_id", "user_id"],
       "nullsNotDistinct": false,
       "name": "organization_member_org_user_uidx",
       "entityType": "uniques",
@@ -6241,9 +5897,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "request_id"
-      ],
+      "columns": ["request_id"],
       "nullsNotDistinct": false,
       "name": "job_request_uidx",
       "entityType": "uniques",
@@ -6252,10 +5906,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "organization_id",
-        "user_id"
-      ],
+      "columns": ["organization_id", "user_id"],
       "nullsNotDistinct": false,
       "name": "technician_org_user_uidx",
       "entityType": "uniques",
@@ -6264,10 +5915,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "organization_id",
-        "employee_code"
-      ],
+      "columns": ["organization_id", "employee_code"],
       "nullsNotDistinct": false,
       "name": "technician_org_employee_code_uidx",
       "entityType": "uniques",
@@ -6276,10 +5924,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "organization_id",
-        "invoice_number"
-      ],
+      "columns": ["organization_id", "invoice_number"],
       "nullsNotDistinct": false,
       "name": "invoice_org_number_uidx",
       "entityType": "uniques",
@@ -6288,10 +5933,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "organization_id",
-        "idempotency_key"
-      ],
+      "columns": ["organization_id", "idempotency_key"],
       "nullsNotDistinct": false,
       "name": "customer_notification_org_idempotency_uidx",
       "entityType": "uniques",
@@ -6300,10 +5942,7 @@
     },
     {
       "nameExplicit": true,
-      "columns": [
-        "organization_id",
-        "idempotency_key"
-      ],
+      "columns": ["organization_id", "idempotency_key"],
       "nullsNotDistinct": false,
       "name": "automation_execution_org_idempotency_uidx",
       "entityType": "uniques",
@@ -6312,9 +5951,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "token"
-      ],
+      "columns": ["token"],
       "nullsNotDistinct": false,
       "name": "session_token_key",
       "schema": "public",
@@ -6323,9 +5960,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "email"
-      ],
+      "columns": ["email"],
       "nullsNotDistinct": false,
       "name": "user_email_key",
       "schema": "public",
@@ -6334,9 +5969,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "slug"
-      ],
+      "columns": ["slug"],
       "nullsNotDistinct": false,
       "name": "organization_slug_key",
       "schema": "public",
@@ -6345,9 +5978,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "token"
-      ],
+      "columns": ["token"],
       "nullsNotDistinct": false,
       "name": "organization_invitation_token_key",
       "schema": "public",

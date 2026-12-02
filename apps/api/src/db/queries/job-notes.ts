@@ -41,10 +41,7 @@ export async function listNotesForJob(
     .select()
     .from(jobNote)
     .where(
-      and(
-        eq(jobNote.organizationId, organizationId),
-        eq(jobNote.jobId, jobId),
-      ),
+      and(eq(jobNote.organizationId, organizationId), eq(jobNote.jobId, jobId)),
     )
     .orderBy(asc(jobNote.createdAt));
 }

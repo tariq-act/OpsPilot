@@ -94,11 +94,7 @@ export class TechniciansController {
     @OrganizationId() organizationId: string,
     @Query() query: ListTechniciansQueryDto,
   ): Promise<TechnicianListResponseDto> {
-    return this.techniciansService.list(
-      session.user.id,
-      organizationId,
-      query,
-    );
+    return this.techniciansService.list(session.user.id, organizationId, query);
   }
 
   @Get(':id')
@@ -114,11 +110,7 @@ export class TechniciansController {
     @OrganizationId() organizationId: string,
     @Param('id') id: string,
   ): Promise<TechnicianResponseDto> {
-    return this.techniciansService.getById(
-      session.user.id,
-      organizationId,
-      id,
-    );
+    return this.techniciansService.getById(session.user.id, organizationId, id);
   }
 
   @Patch(':id')

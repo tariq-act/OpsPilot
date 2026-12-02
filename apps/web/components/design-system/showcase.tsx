@@ -1,18 +1,18 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { LuMoon, LuSun } from "react-icons/lu"
+import { useEffect, useState } from "react";
+import { LuMoon, LuSun } from "react-icons/lu";
 
-import { StatusBadge, opsStatuses } from "@/components/status-badge"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { StatusBadge, opsStatuses } from "@/components/status-badge";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -21,15 +21,15 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -37,13 +37,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const priorities = [
   { label: "Standard", value: "standard" },
   { label: "Urgent", value: "urgent" },
-]
+];
 
 const swatches = [
   ["Background", "bg-background text-foreground"],
@@ -56,17 +56,17 @@ const swatches = [
   ["Warning", "bg-warning text-warning-foreground"],
   ["Info", "bg-info text-info-foreground"],
   ["Destructive", "bg-destructive text-destructive-foreground"],
-] as const
+] as const;
 
 export function DesignSystemShowcase() {
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark)
+    document.documentElement.classList.toggle("dark", dark);
     return () => {
-      document.documentElement.classList.remove("dark")
-    }
-  }, [dark])
+      document.documentElement.classList.remove("dark");
+    };
+  }, [dark]);
 
   return (
     <main className="min-h-svh bg-background text-foreground">
@@ -126,14 +126,20 @@ export function DesignSystemShowcase() {
               <Button variant="destructive">Destructive</Button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-2 text-sm font-medium" htmlFor="job-name">
+              <label
+                className="flex flex-col gap-2 text-sm font-medium"
+                htmlFor="job-name"
+              >
                 Job name
                 <Input id="job-name" placeholder="Boiler service" />
               </label>
               <div className="flex flex-col gap-2 text-sm font-medium">
                 <span id="priority-label">Priority</span>
                 <Select defaultValue="standard" items={priorities}>
-                  <SelectTrigger aria-labelledby="priority-label" className="w-full">
+                  <SelectTrigger
+                    aria-labelledby="priority-label"
+                    className="w-full"
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -153,7 +159,9 @@ export function DesignSystemShowcase() {
               <Badge variant="destructive">Destructive</Badge>
             </div>
             <Dialog>
-              <DialogTrigger render={<Button variant="outline" className="w-fit" />}>
+              <DialogTrigger
+                render={<Button variant="outline" className="w-fit" />}
+              >
                 Open dialog
               </DialogTrigger>
               <DialogContent>
@@ -225,5 +233,5 @@ export function DesignSystemShowcase() {
         </Tabs>
       </div>
     </main>
-  )
+  );
 }

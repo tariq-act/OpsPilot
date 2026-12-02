@@ -1,4 +1,4 @@
-import type { IconType } from "react-icons"
+import type { IconType } from "react-icons";
 import {
   LuBadgeCheck,
   LuBriefcase,
@@ -12,10 +12,10 @@ import {
   LuUserCheck,
   LuWifiOff,
   LuX,
-} from "react-icons/lu"
+} from "react-icons/lu";
 
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 export const opsStatuses = [
   "new",
@@ -30,15 +30,15 @@ export const opsStatuses = [
   "available",
   "working",
   "offline",
-] as const
+] as const;
 
-export type OpsStatus = (typeof opsStatuses)[number]
+export type OpsStatus = (typeof opsStatuses)[number];
 
 type StatusPresentation = {
-  label: string
-  icon: IconType
-  className: string
-}
+  label: string;
+  icon: IconType;
+  className: string;
+};
 
 export const statusPresentation: Record<OpsStatus, StatusPresentation> = {
   new: {
@@ -113,22 +113,22 @@ export const statusPresentation: Record<OpsStatus, StatusPresentation> = {
     className:
       "border-status-offline-border bg-status-offline text-status-offline-foreground",
   },
-}
+};
 
 export function StatusBadge({
   status,
   className,
 }: {
-  status: OpsStatus
-  className?: string
+  status: OpsStatus;
+  className?: string;
 }) {
-  const presentation = statusPresentation[status]
-  const Icon = presentation.icon
+  const presentation = statusPresentation[status];
+  const Icon = presentation.icon;
 
   return (
     <Badge variant="ghost" className={cn(presentation.className, className)}>
       <Icon aria-hidden="true" />
       {presentation.label}
     </Badge>
-  )
+  );
 }

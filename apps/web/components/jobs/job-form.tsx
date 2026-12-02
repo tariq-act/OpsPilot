@@ -241,8 +241,7 @@ export function JobCreateDialog({
             {errors.requestId ? (
               <p className="text-xs text-destructive">{errors.requestId}</p>
             ) : null}
-            {requestsQuery.server.isSuccess &&
-            acceptedRequests.length === 0 ? (
+            {requestsQuery.server.isSuccess && acceptedRequests.length === 0 ? (
               <p className="text-xs text-muted-foreground">
                 No accepted service requests available
                 {customerId ? " for this customer" : ""}. Accept a request

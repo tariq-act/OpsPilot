@@ -14,9 +14,7 @@ import {
   todayLocal,
 } from "@/lib/dispatch-date";
 import { formatDateTime, shortId } from "@/lib/format";
-import {
-  getPrimaryExecutionActionLabel,
-} from "@/lib/job-status";
+import { getPrimaryExecutionActionLabel } from "@/lib/job-status";
 import { useCustomersQuery } from "@/lib/query/customers";
 import { useJobsQuery } from "@/lib/query/jobs";
 import { useServiceRequestsQuery } from "@/lib/query/service-requests";
@@ -76,9 +74,7 @@ export function MyWorkList() {
   const upcomingOpen = useMemo(
     () =>
       allJobsQuery.jobs
-        .filter(
-          (job) => OPEN_STATUSES.has(job.status) && !todayIds.has(job.id),
-        )
+        .filter((job) => OPEN_STATUSES.has(job.status) && !todayIds.has(job.id))
         .sort(sortByScheduledStart),
     [allJobsQuery.jobs, todayIds],
   );

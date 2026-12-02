@@ -138,14 +138,22 @@ const DEMO_USERS = {
 
 /** Fictional Toronto businesses used as service customers. */
 const customerFixtures = [
-  { key: 'oakridge',  name: 'Oakridge Dental',           street: '100 Oakridge Avenue' },
-  { key: 'maple',    name: 'Maple Street Cafe',          street: '225 Maple Street'   },
-  { key: 'riverside', name: 'Riverside Apartments',      street: '42 Riverside Drive' },
-  { key: 'cedar',    name: 'Cedar Grove Office',         street: '80 Cedar Lane'      },
-  { key: 'pine',     name: 'Pinecrest Pharmacy',         street: '310 Pinecrest Road' },
-  { key: 'lakeside', name: 'Lakeside Community Center',  street: '75 Lakeside Way'    },
-  { key: 'willow',   name: 'Willow Court Residence',     street: '12 Willow Court'    },
-  { key: 'historic', name: 'Old Town Workshop',          street: '5 Foundry Lane'     },
+  { key: 'oakridge', name: 'Oakridge Dental', street: '100 Oakridge Avenue' },
+  { key: 'maple', name: 'Maple Street Cafe', street: '225 Maple Street' },
+  {
+    key: 'riverside',
+    name: 'Riverside Apartments',
+    street: '42 Riverside Drive',
+  },
+  { key: 'cedar', name: 'Cedar Grove Office', street: '80 Cedar Lane' },
+  { key: 'pine', name: 'Pinecrest Pharmacy', street: '310 Pinecrest Road' },
+  {
+    key: 'lakeside',
+    name: 'Lakeside Community Center',
+    street: '75 Lakeside Way',
+  },
+  { key: 'willow', name: 'Willow Court Residence', street: '12 Willow Court' },
+  { key: 'historic', name: 'Old Town Workshop', street: '5 Foundry Lane' },
 ] as const;
 
 // ─── Work (service request + job) fixtures ────────────────────────────────────
@@ -163,7 +171,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Annual furnace inspection',
     priority: 'LOW',
     status: 'DRAFT',
-    day: 1, hour: 13, duration: 60,
+    day: 1,
+    hour: 13,
+    duration: 60,
   },
   {
     key: 'today',
@@ -171,7 +181,9 @@ const workFixtures: WorkFixture[] = [
     title: 'HVAC preventive maintenance',
     priority: 'MEDIUM',
     status: 'CONFIRMED',
-    day: 0, hour: 18, duration: 90,
+    day: 0,
+    hour: 18,
+    duration: 90,
     technicianKey: 'technician',
   },
   {
@@ -180,7 +192,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Walk-in cooler repair',
     priority: 'HIGH',
     status: 'CONFIRMED',
-    day: 1, hour: 14, duration: 120,
+    day: 1,
+    hour: 14,
+    duration: 120,
     technicianKey: 'technician2',
   },
   // ── In-flight ──────────────────────────────────────────────────────────────
@@ -190,7 +204,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Emergency electrical inspection',
     priority: 'URGENT',
     status: 'EN_ROUTE',
-    day: 0, hour: 14, duration: 60,
+    day: 0,
+    hour: 14,
+    duration: 60,
     technicianKey: 'technician2',
   },
   {
@@ -199,7 +215,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Water heater diagnostics',
     priority: 'HIGH',
     status: 'IN_PROGRESS',
-    day: 0, hour: 12, duration: 120,
+    day: 0,
+    hour: 12,
+    duration: 120,
     technicianKey: 'technician',
   },
   // ── Completed (various billing states) ────────────────────────────────────
@@ -209,7 +227,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Replace circulation pump',
     priority: 'HIGH',
     status: 'COMPLETED',
-    day: -3, hour: 14, duration: 120,
+    day: -3,
+    hour: 14,
+    duration: 120,
     technicianKey: 'technician',
   },
   {
@@ -218,7 +238,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Install new thermostat',
     priority: 'MEDIUM',
     status: 'COMPLETED',
-    day: -5, hour: 13, duration: 90,
+    day: -5,
+    hour: 13,
+    duration: 90,
     technicianKey: 'technician2',
   },
   {
@@ -227,7 +249,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Refrigeration tune-up',
     priority: 'MEDIUM',
     status: 'COMPLETED',
-    day: -7, hour: 15, duration: 120,
+    day: -7,
+    hour: 15,
+    duration: 120,
     technicianKey: 'technician',
   },
   {
@@ -236,7 +260,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Repair leaking valve',
     priority: 'HIGH',
     status: 'COMPLETED',
-    day: -20, hour: 14, duration: 90,
+    day: -20,
+    hour: 14,
+    duration: 90,
     technicianKey: 'technician2',
   },
   {
@@ -245,7 +271,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Air filter replacement',
     priority: 'LOW',
     status: 'COMPLETED',
-    day: -1, hour: 15, duration: 60,
+    day: -1,
+    hour: 15,
+    duration: 60,
     technicianKey: 'technician',
   },
   {
@@ -254,7 +282,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Repair ventilation fan',
     priority: 'MEDIUM',
     status: 'COMPLETED',
-    day: -4, hour: 15, duration: 60,
+    day: -4,
+    hour: 15,
+    duration: 60,
     technicianKey: 'technician2',
   },
   // ── Terminal (non-happy-path) ──────────────────────────────────────────────
@@ -264,7 +294,9 @@ const workFixtures: WorkFixture[] = [
     title: 'Cancelled boiler service',
     priority: 'MEDIUM',
     status: 'CANCELLED',
-    day: -2, hour: 13, duration: 60,
+    day: -2,
+    hour: 13,
+    duration: 60,
   },
 ];
 
@@ -275,11 +307,53 @@ const workFixtures: WorkFixture[] = [
  * Amounts are stored in cents and formatted to dollars on insert.
  */
 const invoiceFixtures: InvoiceFixture[] = [
-  { key: 'paid',         status: 'PAID',           labor: 30000, parts: 15000, paid: 45000, issuedDay: -3,  dueDay: 11, paidDay: -2 },
-  { key: 'partial',      status: 'PARTIALLY_PAID', labor: 20000, parts: 18000, paid: 15000, issuedDay: -5,  dueDay:  9, paidDay: -4 },
-  { key: 'sent',         status: 'SENT',           labor: 25000, parts:  8500, paid:     0, issuedDay: -7,  dueDay:  7              },
-  { key: 'overdue',      status: 'OVERDUE',        labor: 18000, parts:  9500, paid:     0, issuedDay: -20, dueDay: -6              },
-  { key: 'draft-invoice', status: 'DRAFT',         labor: 12500, parts:  4500, paid:     0, issuedDay: null, dueDay: null           },
+  {
+    key: 'paid',
+    status: 'PAID',
+    labor: 30000,
+    parts: 15000,
+    paid: 45000,
+    issuedDay: -3,
+    dueDay: 11,
+    paidDay: -2,
+  },
+  {
+    key: 'partial',
+    status: 'PARTIALLY_PAID',
+    labor: 20000,
+    parts: 18000,
+    paid: 15000,
+    issuedDay: -5,
+    dueDay: 9,
+    paidDay: -4,
+  },
+  {
+    key: 'sent',
+    status: 'SENT',
+    labor: 25000,
+    parts: 8500,
+    paid: 0,
+    issuedDay: -7,
+    dueDay: 7,
+  },
+  {
+    key: 'overdue',
+    status: 'OVERDUE',
+    labor: 18000,
+    parts: 9500,
+    paid: 0,
+    issuedDay: -20,
+    dueDay: -6,
+  },
+  {
+    key: 'draft-invoice',
+    status: 'DRAFT',
+    labor: 12500,
+    parts: 4500,
+    paid: 0,
+    issuedDay: null,
+    dueDay: null,
+  },
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -304,8 +378,8 @@ function calendarDate(day: number, hour = 12): Date {
 
 // Convenience ID builders so call-sites read like plain English.
 const customerId = (key: CustomerKey) => id('customer', key);
-const jobId     = (key: string)      => id('job',      key);
-const invoiceId = (key: string)      => id('invoice',  key);
+const jobId = (key: string) => id('job', key);
+const invoiceId = (key: string) => id('invoice', key);
 
 // ─── User provisioning ────────────────────────────────────────────────────────
 
@@ -378,29 +452,33 @@ async function ensureDemoUsers(
  * ran), throws if only partial state is detected (slug conflict or one org
  * missing), and returns false when the database is clean.
  */
-async function checkExistingOrganizations(database: SeedDatabase): Promise<boolean> {
+async function checkExistingOrganizations(
+  database: SeedDatabase,
+): Promise<boolean> {
   const existing = await database
     .select({ id: organization.id })
     .from(organization)
     .where(
       or(
-        inArray(organization.id,   [primaryOrg,   secondaryOrg]),
+        inArray(organization.id, [primaryOrg, secondaryOrg]),
         inArray(organization.slug, [primarySlug, secondarySlug]),
       ),
     );
 
-  const hasPrimary   = existing.some((row) => row.id === primaryOrg);
+  const hasPrimary = existing.some((row) => row.id === primaryOrg);
   const hasSecondary = existing.some((row) => row.id === secondaryOrg);
 
   if (hasPrimary && hasSecondary) {
-    console.log('OpsPilot demo organizations already exist. No records changed.');
+    console.log(
+      'OpsPilot demo organizations already exist. No records changed.',
+    );
     return true;
   }
 
   if (existing.length > 0) {
     throw new SeedError(
       'A demo organization already exists or its slug is in use. ' +
-      'Use a fresh local database to avoid overwriting existing data.',
+        'Use a fresh local database to avoid overwriting existing data.',
     );
   }
 
@@ -499,9 +577,9 @@ async function insertInvitations(
     // Open / historical invitations to exercise every invitation status.
     ...(
       [
-        { key: 'pending', status: 'PENDING', expiration:  7, created:  0 },
+        { key: 'pending', status: 'PENDING', expiration: 7, created: 0 },
         { key: 'expired', status: 'EXPIRED', expiration: -2, created: -9 },
-        { key: 'revoked', status: 'REVOKED', expiration:  4, created: -3 },
+        { key: 'revoked', status: 'REVOKED', expiration: 4, created: -3 },
       ] as const
     ).map((entry) => ({
       id: id('invitation', entry.key),
@@ -550,7 +628,10 @@ async function insertCustomers(tx: Transaction) {
       state: 'ON',
       postalCode: 'M5V 2T6',
       // "historic" is kept inactive to test filtered views.
-      status: fixture.key === 'historic' ? ('INACTIVE' as const) : ('ACTIVE' as const),
+      status:
+        fixture.key === 'historic'
+          ? ('INACTIVE' as const)
+          : ('ACTIVE' as const),
       notes: 'Fictional development customer.',
       createdAt: calendarDate(-35 - index),
     })),
@@ -590,9 +671,30 @@ async function insertServiceRequests(tx: Transaction, users: DemoUsers) {
     // Additional requests in non-ACCEPTED states for inbox / triage views.
     ...(
       [
-        { key: 'new',      customerKey: 'oakridge', title: 'Request for ventilation quote',  status: 'NEW',       priority: 'MEDIUM', source: 'WEBSITE' },
-        { key: 'review',   customerKey: 'pine',     title: 'Intermittent electrical fault',  status: 'IN_REVIEW', priority: 'HIGH',   source: 'EMAIL'   },
-        { key: 'rejected', customerKey: 'lakeside', title: 'Out-of-area service inquiry',    status: 'REJECTED',  priority: 'LOW',    source: 'PHONE'   },
+        {
+          key: 'new',
+          customerKey: 'oakridge',
+          title: 'Request for ventilation quote',
+          status: 'NEW',
+          priority: 'MEDIUM',
+          source: 'WEBSITE',
+        },
+        {
+          key: 'review',
+          customerKey: 'pine',
+          title: 'Intermittent electrical fault',
+          status: 'IN_REVIEW',
+          priority: 'HIGH',
+          source: 'EMAIL',
+        },
+        {
+          key: 'rejected',
+          customerKey: 'lakeside',
+          title: 'Out-of-area service inquiry',
+          status: 'REJECTED',
+          priority: 'LOW',
+          source: 'PHONE',
+        },
       ] as const
     ).map((request) => ({
       id: id('request', request.key),
@@ -630,10 +732,13 @@ async function insertJobs(tx: Transaction, users: DemoUsers, now: Date) {
    */
   const scheduledJobs = workFixtures.map((work) => {
     const start =
-      work.status === 'IN_PROGRESS' ? minutesAfter(now, -30) :
-      work.status === 'EN_ROUTE'    ? minutesAfter(now,  30) :
-      work.key    === 'today'       ? minutesAfter(now, 180) :
-                                      calendarDate(work.day, work.hour);
+      work.status === 'IN_PROGRESS'
+        ? minutesAfter(now, -30)
+        : work.status === 'EN_ROUTE'
+          ? minutesAfter(now, 30)
+          : work.key === 'today'
+            ? minutesAfter(now, 180)
+            : calendarDate(work.day, work.hour);
 
     const end = minutesAfter(start, work.duration);
     const isCompleted = work.status === 'COMPLETED';
@@ -648,14 +753,17 @@ async function insertJobs(tx: Transaction, users: DemoUsers, now: Date) {
       description: `Field service: ${work.title}.`,
       status: work.status,
       createdBy: users.dispatcher,
-      location: customerFixtures.find((c) => c.key === work.customerKey)!.street,
+      location: customerFixtures.find((c) => c.key === work.customerKey)!
+        .street,
       scheduledStart: work.status === 'DRAFT' ? null : start,
-      scheduledEnd:   work.status === 'DRAFT' ? null : end,
+      scheduledEnd: work.status === 'DRAFT' ? null : end,
       estimatedDuration: work.duration,
-      actualStart: (isCompleted || work.status === 'IN_PROGRESS') ? start : null,
-      actualEnd:   isCompleted ? end : null,
+      actualStart: isCompleted || work.status === 'IN_PROGRESS' ? start : null,
+      actualEnd: isCompleted ? end : null,
       completedAt: isCompleted ? end : null,
-      completionSummary: isCompleted ? 'Service completed and equipment tested.' : null,
+      completionSummary: isCompleted
+        ? 'Service completed and equipment tested.'
+        : null,
       createdAt: calendarDate(Math.min(work.day - 1, -1)),
     };
   });
@@ -680,22 +788,28 @@ async function insertJobAssignments(tx: Transaction, users: DemoUsers) {
   await tx.insert(jobAssignment).values(
     workFixtures.flatMap((work) =>
       work.technicianKey
-        ? [{
-            id: id('assignment', work.key),
-            organizationId: primaryOrg,
-            jobId: jobId(work.key),
-            technicianId: id('technician', work.technicianKey),
-            status: 'ASSIGNED' as const,
-            assignedBy: users.dispatcher,
-            assignedAt: calendarDate(Math.min(work.day - 1, -1)),
-            createdAt:  calendarDate(Math.min(work.day - 1, -1)),
-          }]
+        ? [
+            {
+              id: id('assignment', work.key),
+              organizationId: primaryOrg,
+              jobId: jobId(work.key),
+              technicianId: id('technician', work.technicianKey),
+              status: 'ASSIGNED' as const,
+              assignedBy: users.dispatcher,
+              assignedAt: calendarDate(Math.min(work.day - 1, -1)),
+              createdAt: calendarDate(Math.min(work.day - 1, -1)),
+            },
+          ]
         : [],
     ),
   );
 }
 
-async function insertJobNotesAndActivity(tx: Transaction, users: DemoUsers, now: Date) {
+async function insertJobNotesAndActivity(
+  tx: Transaction,
+  users: DemoUsers,
+  now: Date,
+) {
   await tx.insert(jobNote).values([
     {
       id: id('note', 'progress'),
@@ -748,7 +862,7 @@ async function insertInvoicesAndPayments(
   // ── Invoices ──────────────────────────────────────────────────────────────
   await tx.insert(invoice).values(
     invoiceFixtures.map((fixture, index) => {
-      const work  = workByKey.get(fixture.key)!;
+      const work = workByKey.get(fixture.key)!;
       const total = fixture.labor + fixture.parts;
       return {
         id: invoiceId(fixture.key),
@@ -757,18 +871,23 @@ async function insertInvoicesAndPayments(
         jobId: jobId(fixture.key),
         invoiceNumber: `INV-${String(index + 1).padStart(6, '0')}`,
         status: fixture.status,
-        subtotal:   money(total),
-        discount:   '0.00',
-        tax:        '0.00',
-        total:      money(total),
+        subtotal: money(total),
+        discount: '0.00',
+        tax: '0.00',
+        total: money(total),
         amountPaid: money(fixture.paid),
-        amountDue:  money(total - fixture.paid),
+        amountDue: money(total - fixture.paid),
         currency,
-        issuedAt: fixture.issuedDay !== null ? calendarDate(fixture.issuedDay, 18) : null,
-        dueAt:    fixture.dueDay    !== null ? calendarDate(fixture.dueDay,    18) : null,
-        paidAt:   fixture.status === 'PAID' && fixture.paidDay !== undefined
-          ? calendarDate(fixture.paidDay, 18)
-          : null,
+        issuedAt:
+          fixture.issuedDay !== null
+            ? calendarDate(fixture.issuedDay, 18)
+            : null,
+        dueAt:
+          fixture.dueDay !== null ? calendarDate(fixture.dueDay, 18) : null,
+        paidAt:
+          fixture.status === 'PAID' && fixture.paidDay !== undefined
+            ? calendarDate(fixture.paidDay, 18)
+            : null,
         createdBy: users.admin,
         createdAt: calendarDate(work.day, 18),
       };
@@ -785,7 +904,7 @@ async function insertInvoicesAndPayments(
         description: 'On-site service and labor',
         quantity: '1.00',
         unitPrice: money(fixture.labor),
-        amount:    money(fixture.labor),
+        amount: money(fixture.labor),
       },
       {
         id: id('invoice-item', `${fixture.key}-parts`),
@@ -794,7 +913,7 @@ async function insertInvoicesAndPayments(
         description: 'Replacement parts and supplies',
         quantity: '1.00',
         unitPrice: money(fixture.parts),
-        amount:    money(fixture.parts),
+        amount: money(fixture.parts),
       },
     ]),
   );
@@ -803,25 +922,30 @@ async function insertInvoicesAndPayments(
   await tx.insert(payment).values(
     invoiceFixtures.flatMap((fixture) =>
       fixture.paid > 0 && fixture.paidDay !== undefined
-        ? [{
-            id: id('payment', fixture.key),
-            organizationId: primaryOrg,
-            invoiceId: invoiceId(fixture.key),
-            customerId: customerId(workByKey.get(fixture.key)!.customerKey),
-            amount: money(fixture.paid),
-            currency,
-            method: 'BANK_TRANSFER' as const,
-            status: 'SUCCEEDED' as const,
-            transactionId: `DEMO-${fixture.key.toUpperCase()}`,
-            paidAt:    calendarDate(fixture.paidDay, 18),
-            createdAt: calendarDate(fixture.paidDay, 18),
-          }]
+        ? [
+            {
+              id: id('payment', fixture.key),
+              organizationId: primaryOrg,
+              invoiceId: invoiceId(fixture.key),
+              customerId: customerId(workByKey.get(fixture.key)!.customerKey),
+              amount: money(fixture.paid),
+              currency,
+              method: 'BANK_TRANSFER' as const,
+              status: 'SUCCEEDED' as const,
+              transactionId: `DEMO-${fixture.key.toUpperCase()}`,
+              paidAt: calendarDate(fixture.paidDay, 18),
+              createdAt: calendarDate(fixture.paidDay, 18),
+            },
+          ]
         : [],
     ),
   );
 }
 
-async function insertFollowUpsAndNotifications(tx: Transaction, users: DemoUsers) {
+async function insertFollowUpsAndNotifications(
+  tx: Transaction,
+  users: DemoUsers,
+) {
   await tx.insert(customerFollowUp).values([
     {
       id: id('follow-up', 'feedback'),
@@ -874,7 +998,7 @@ async function insertFollowUpsAndNotifications(tx: Transaction, users: DemoUsers
       payload: { jobId: jobId('paid') },
       idempotencyKey: id('notify', 'completed'),
       attemptCount: 1,
-      sentAt:    calendarDate(-3, 17),
+      sentAt: calendarDate(-3, 17),
       createdAt: calendarDate(-3, 17),
     },
     {
@@ -902,7 +1026,9 @@ async function insertAutomation(tx: Transaction, ownerId: string) {
       name: 'Demo: schedule feedback after job completion',
       triggerEvent: 'JOB_COMPLETED',
       conditions: { match: 'all', rules: [] },
-      actions: [{ type: 'SCHEDULE_FOLLOW_UP', followUpType: 'FEEDBACK', dueInDays: 2 }],
+      actions: [
+        { type: 'SCHEDULE_FOLLOW_UP', followUpType: 'FEEDBACK', dueInDays: 2 },
+      ],
       isActive: false,
       createdBy: ownerId,
       createdAt: calendarDate(-10),
@@ -930,32 +1056,38 @@ async function insertAutomation(tx: Transaction, ownerId: string) {
     attemptCount: 1,
     input: {
       triggerEvent: 'JOB_COMPLETED',
-      eventId:      jobId('paid'),
-      customerId:   customerId('pine'),
-      jobId:        jobId('paid'),
-      invoiceId:    null,
-      paymentId:    null,
-      followUpId:   null,
+      eventId: jobId('paid'),
+      customerId: customerId('pine'),
+      jobId: jobId('paid'),
+      invoiceId: null,
+      paymentId: null,
+      followUpId: null,
       followUpType: null,
-      currency:     null,
-      method:       null,
+      currency: null,
+      method: null,
     },
     result: {
       outcome: 'completed',
-      actions: [{
-        index:  0,
-        type:   'SCHEDULE_FOLLOW_UP',
-        status: 'SUCCEEDED',
-        output: { followUpId: id('follow-up', 'feedback') },
-      }],
+      actions: [
+        {
+          index: 0,
+          type: 'SCHEDULE_FOLLOW_UP',
+          status: 'SUCCEEDED',
+          output: { followUpId: id('follow-up', 'feedback') },
+        },
+      ],
     },
-    startedAt:   calendarDate(-3, 17),
+    startedAt: calendarDate(-3, 17),
     completedAt: calendarDate(-3, 17),
-    createdAt:   calendarDate(-3, 17),
+    createdAt: calendarDate(-3, 17),
   });
 }
 
-async function insertAuditLog(tx: Transaction, users: DemoUsers, ownerId: string) {
+async function insertAuditLog(
+  tx: Transaction,
+  users: DemoUsers,
+  ownerId: string,
+) {
   await tx.insert(auditLog).values([
     {
       id: id('audit', 'org-created'),
@@ -976,8 +1108,8 @@ async function insertAuditLog(tx: Transaction, users: DemoUsers, ownerId: string
       entityId: id('member', 'dispatcher'),
       metadata: {
         source: 'demo seed',
-        before: { role: 'ADMIN',       status: 'ACTIVE' },
-        after:  { role: 'DISPATCHER',  status: 'ACTIVE' },
+        before: { role: 'ADMIN', status: 'ACTIVE' },
+        after: { role: 'DISPATCHER', status: 'ACTIVE' },
       },
       createdAt: calendarDate(-58),
     },
@@ -1020,10 +1152,16 @@ export async function seedDemoData(
   if (alreadySeeded) return;
 
   const users = await ensureDemoUsers(database, authApi, password);
-  const now   = new Date();
+  const now = new Date();
   const ownerId = users.owner;
 
-  const primaryMembers = ['owner', 'admin', 'dispatcher', 'technician', 'technician2'] as const;
+  const primaryMembers = [
+    'owner',
+    'admin',
+    'dispatcher',
+    'technician',
+    'technician2',
+  ] as const;
   const workByKey = new Map(workFixtures.map((work) => [work.key, work]));
 
   await database.transaction(async (tx) => {
@@ -1045,6 +1183,8 @@ export async function seedDemoData(
   console.log(
     'Created demo organizations, members, customers, requests, jobs, invoices, payments, and operational history.',
   );
-  console.table(Object.values(DEMO_USERS).map(({ email, role }) => ({ email, role })));
+  console.table(
+    Object.values(DEMO_USERS).map(({ email, role }) => ({ email, role })),
+  );
   console.log('Sign in with the password supplied in DEMO_SEED_PASSWORD.');
 }

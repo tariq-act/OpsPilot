@@ -63,11 +63,7 @@ export class CustomersController {
     @OrganizationId() organizationId: string,
     @Body() body: CreateCustomerDto,
   ): Promise<CustomerResponseDto> {
-    return this.customersService.create(
-      session.user.id,
-      organizationId,
-      body,
-    );
+    return this.customersService.create(session.user.id, organizationId, body);
   }
 
   @Get()

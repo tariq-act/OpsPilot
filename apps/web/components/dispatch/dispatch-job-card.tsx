@@ -100,7 +100,12 @@ export function DispatchJobCard({
           </Button>
         ) : null}
         {canSchedule && onSchedule ? (
-          <Button type="button" size="sm" variant="outline" onClick={onSchedule}>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={onSchedule}
+          >
             {job.status === "DRAFT" ? "Schedule" : "Reschedule"}
           </Button>
         ) : null}

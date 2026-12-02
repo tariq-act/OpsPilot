@@ -114,13 +114,8 @@ export function useUpdateCustomerMutation(organizationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      id,
-      body,
-    }: {
-      id: string;
-      body: UpdateCustomerInput;
-    }) => updateCustomer(organizationId, id, body),
+    mutationFn: ({ id, body }: { id: string; body: UpdateCustomerInput }) =>
+      updateCustomer(organizationId, id, body),
     onSuccess: async (data) => {
       cacheCustomer(queryClient, organizationId, data);
       await invalidateCustomerSideEffects(queryClient, organizationId);

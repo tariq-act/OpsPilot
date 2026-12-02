@@ -53,8 +53,7 @@ export function FollowUpList() {
   const searchParams = useSearchParams();
 
   const status = (searchParams.get("status") ?? ALL) as
-    | FollowUpStatus
-    | typeof ALL;
+    FollowUpStatus | typeof ALL;
   const type = (searchParams.get("type") ?? ALL) as FollowUpType | typeof ALL;
   const customerId = searchParams.get("customerId") ?? ALL;
   const jobId = searchParams.get("jobId") ?? "";
@@ -395,9 +394,7 @@ export function FollowUpList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage <= 1}
-                  onClick={() =>
-                    updateParams({ page: String(safePage - 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage - 1) })}
                 >
                   Previous
                 </Button>
@@ -406,9 +403,7 @@ export function FollowUpList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage >= totalPages}
-                  onClick={() =>
-                    updateParams({ page: String(safePage + 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage + 1) })}
                 >
                   Next
                 </Button>

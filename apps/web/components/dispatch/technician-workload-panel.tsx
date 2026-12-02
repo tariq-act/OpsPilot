@@ -68,9 +68,7 @@ export function TechnicianWorkloadPanel({
             <li key={technician.id} className="py-3 first:pt-0 last:pb-0">
               <button
                 type="button"
-                onClick={() =>
-                  onSelect(selected ? null : technician.id)
-                }
+                onClick={() => onSelect(selected ? null : technician.id)}
                 className={cn(
                   "flex w-full flex-col gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors",
                   selected

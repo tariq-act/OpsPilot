@@ -408,7 +408,10 @@ export function AnalyticsDashboard() {
         </p>
       </div>
 
-      <section aria-labelledby="analytics-ops-heading" className="flex flex-col gap-3">
+      <section
+        aria-labelledby="analytics-ops-heading"
+        className="flex flex-col gap-3"
+      >
         <h2
           id="analytics-ops-heading"
           className="text-sm font-semibold text-foreground"
@@ -524,8 +527,7 @@ export function AnalyticsDashboard() {
             value={
               overview || revenue
                 ? formatMoney(
-                    overview?.outstandingBalance ??
-                      revenue?.outstandingBalance,
+                    overview?.outstandingBalance ?? revenue?.outstandingBalance,
                     currency,
                   )
                 : null

@@ -100,9 +100,7 @@ export function RelatedFollowUps({
           </button>
         </div>
       ) : followUpsQuery.followUps.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">
-          No follow-ups yet.
-        </p>
+        <p className="mt-4 text-sm text-muted-foreground">No follow-ups yet.</p>
       ) : (
         <ul className="mt-4 divide-y divide-border">
           {followUpsQuery.followUps.map((followUp) => (

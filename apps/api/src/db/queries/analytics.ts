@@ -256,7 +256,9 @@ export async function listRevenueTrends(
   organizationId: string,
   period: RevenueTrendPeriod,
   range?: AnalyticsDateRange,
-): Promise<Array<{ periodStart: string; amount: string; paymentCount: number }>> {
+): Promise<
+  Array<{ periodStart: string; amount: string; paymentCount: number }>
+> {
   const conditions: SQL[] = [
     eq(payment.organizationId, organizationId),
     eq(payment.status, 'SUCCEEDED'),
@@ -424,9 +426,7 @@ export async function countServiceRequests(
   organizationId: string,
   range?: AnalyticsDateRange,
 ): Promise<number> {
-  const conditions: SQL[] = [
-    eq(serviceRequest.organizationId, organizationId),
-  ];
+  const conditions: SQL[] = [eq(serviceRequest.organizationId, organizationId)];
   pushTimestampRange(conditions, serviceRequest.createdAt, range);
 
   const [row] = await db

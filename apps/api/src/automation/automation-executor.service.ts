@@ -78,10 +78,7 @@ export class AutomationExecutorService {
     try {
       rule = await findAutomationRuleById(claimed.ruleId);
       if (!rule || rule.organizationId !== claimed.organizationId) {
-        await this.failExecution(
-          claimed,
-          'Automation rule was not found',
-        );
+        await this.failExecution(claimed, 'Automation rule was not found');
         return;
       }
       if (!rule.isActive) {
@@ -118,11 +115,7 @@ export class AutomationExecutorService {
         );
         return;
       }
-      await this.failExecution(
-        claimed,
-        message,
-        rule?.triggerEvent,
-      );
+      await this.failExecution(claimed, message, rule?.triggerEvent);
       this.logger.warn(`Automation execution failed execution=${claimed.id}`);
     }
   }
@@ -156,10 +149,7 @@ export class AutomationExecutorService {
     if (rule.triggerEvent === 'FOLLOW_UP_DUE') {
       const followUpId = execution.input.followUpId;
       const followUp = followUpId
-        ? await findFollowUpInOrganization(
-            execution.organizationId,
-            followUpId,
-          )
+        ? await findFollowUpInOrganization(execution.organizationId, followUpId)
         : null;
       if (
         !followUp ||
@@ -402,10 +392,7 @@ export class AutomationExecutorService {
     if (eventType === 'INVOICE_SENT') {
       const invoiceId = execution.input.invoiceId;
       const invoice = invoiceId
-        ? await findInvoiceInOrganization(
-            execution.organizationId,
-            invoiceId,
-          )
+        ? await findInvoiceInOrganization(execution.organizationId, invoiceId)
         : null;
       if (!invoice || invoice.customerId !== customerId) {
         throw new BadRequestException({
@@ -424,10 +411,7 @@ export class AutomationExecutorService {
     if (eventType === 'PAYMENT_CONFIRMED') {
       const paymentId = execution.input.paymentId;
       const payment = paymentId
-        ? await findPaymentInOrganization(
-            execution.organizationId,
-            paymentId,
-          )
+        ? await findPaymentInOrganization(execution.organizationId, paymentId)
         : null;
       if (!payment || payment.customerId !== customerId) {
         throw new BadRequestException({
@@ -542,8 +526,7 @@ function isUniqueViolation(error: unknown): boolean {
     if ('code' in current && (current as { code: unknown }).code === '23505') {
       return true;
     }
-    current =
-      'cause' in current ? (current as { cause: unknown }).cause : null;
+    current = 'cause' in current ? (current as { cause: unknown }).cause : null;
   }
   return false;
 }

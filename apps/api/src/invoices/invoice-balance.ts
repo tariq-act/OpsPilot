@@ -36,10 +36,7 @@ export function deriveInvoiceBalanceAfterPayment(input: {
 
   if (input.succeededPaidCents === 0n) {
     paidAt = null;
-    if (
-      input.invoice.dueAt &&
-      input.invoice.dueAt.getTime() < now.getTime()
-    ) {
+    if (input.invoice.dueAt && input.invoice.dueAt.getTime() < now.getTime()) {
       status = 'OVERDUE';
     } else {
       status = 'SENT';

@@ -302,14 +302,14 @@ Features:
 
 ### Roles
 
-| Role | Permissions |
-|---|---|
-| Owner | Complete organization control |
-| Admin | Manage operations and employees |
+| Role       | Permissions                         |
+| ---------- | ----------------------------------- |
+| Owner      | Complete organization control       |
+| Admin      | Manage operations and employees     |
 | Dispatcher | Manage requests, jobs and schedules |
-| Technician | Access assigned jobs |
-| Accountant | Manage invoices and payments |
-| Viewer | Read-only access |
+| Technician | Access assigned jobs                |
+| Accountant | Manage invoices and payments        |
+| Viewer     | Read-only access                    |
 
 ### Acceptance Criteria
 
@@ -1250,30 +1250,30 @@ The existing CI pipeline should be extended with deployment capabilities.
 
 # 30. Recommended Development Order
 
-| Priority | Implementation | Level |
-|---|---|---|
-| P0 | Product database models | Critical |
-| P0 | Authentication and organization management | Critical |
-| P0 | Frontend API integration | Critical |
-| P0 | Customer management | Critical |
-| P0 | Service catalog | Critical |
-| P0 | Service request management | Critical |
-| P0 | Job management | Critical |
-| P0 | Technician management | Critical |
-| P0 | Scheduling and dispatch | Critical |
-| P0 | Invoice management | Critical |
-| P0 | Payment management | Critical |
-| P1 | Technician mobile PWA | High |
-| P1 | Notifications | High |
-| P1 | Dashboard and reports | High |
-| P1 | Background workers | High |
-| P1 | Workflow automation | High |
-| P2 | Customer portal | Medium |
-| P2 | AI operations assistant | Medium |
-| P2 | AI request intake | Medium |
-| P2 | AI dispatch recommendations | Medium |
-| P3 | Predictive analytics | Future |
-| P3 | Advanced route optimization | Future |
+| Priority | Implementation                             | Level    |
+| -------- | ------------------------------------------ | -------- |
+| P0       | Product database models                    | Critical |
+| P0       | Authentication and organization management | Critical |
+| P0       | Frontend API integration                   | Critical |
+| P0       | Customer management                        | Critical |
+| P0       | Service catalog                            | Critical |
+| P0       | Service request management                 | Critical |
+| P0       | Job management                             | Critical |
+| P0       | Technician management                      | Critical |
+| P0       | Scheduling and dispatch                    | Critical |
+| P0       | Invoice management                         | Critical |
+| P0       | Payment management                         | Critical |
+| P1       | Technician mobile PWA                      | High     |
+| P1       | Notifications                              | High     |
+| P1       | Dashboard and reports                      | High     |
+| P1       | Background workers                         | High     |
+| P1       | Workflow automation                        | High     |
+| P2       | Customer portal                            | Medium   |
+| P2       | AI operations assistant                    | Medium   |
+| P2       | AI request intake                          | Medium   |
+| P2       | AI dispatch recommendations                | Medium   |
+| P3       | Predictive analytics                       | Future   |
+| P3       | Advanced route optimization                | Future   |
 
 ---
 
@@ -1344,4 +1344,4 @@ The final goal is to enable small and medium-sized field-service businesses to m
 
 ---
 
-*This document defines proposed remaining work based on the repository's published architecture. Before creating implementation issues, verify each item against the latest source code and existing GitHub issues to avoid duplicating work already completed or in progress.*
+_This document defines proposed remaining work based on the repository's published architecture. Before creating implementation issues, verify each item against the latest source code and existing GitHub issues to avoid duplicating work already completed or in progress._

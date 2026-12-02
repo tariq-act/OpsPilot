@@ -66,14 +66,11 @@ export function NotificationList() {
   const searchParams = useSearchParams();
 
   const status = (searchParams.get("status") ?? ALL) as
-    | NotificationStatus
-    | typeof ALL;
+    NotificationStatus | typeof ALL;
   const eventType = (searchParams.get("eventType") ?? ALL) as
-    | NotificationEventType
-    | typeof ALL;
+    NotificationEventType | typeof ALL;
   const channel = (searchParams.get("channel") ?? ALL) as
-    | NotificationChannel
-    | typeof ALL;
+    NotificationChannel | typeof ALL;
   const customerId = searchParams.get("customerId") ?? ALL;
   const search = searchParams.get("q") ?? "";
   const pageParam = Number(searchParams.get("page") ?? "1");
@@ -115,8 +112,7 @@ export function NotificationList() {
   if (needle) {
     filtered = filtered.filter((notification) => {
       const content = getNotificationContent(notification);
-      const customerName =
-        customerNameById.get(notification.customerId) ?? "";
+      const customerName = customerNameById.get(notification.customerId) ?? "";
       return (
         notification.id.toLowerCase().includes(needle) ||
         notification.recipient.toLowerCase().includes(needle) ||
@@ -395,8 +391,9 @@ export function NotificationList() {
                 {pageRows.map((notification) => {
                   const content = getNotificationContent(notification);
                   const href = getPrimaryNotificationHref(notification);
-                  const needsAttention =
-                    ATTENTION_NOTIFICATION_STATUSES.has(notification.status);
+                  const needsAttention = ATTENTION_NOTIFICATION_STATUSES.has(
+                    notification.status,
+                  );
                   return (
                     <TableRow
                       key={notification.id}
@@ -436,9 +433,7 @@ export function NotificationList() {
                         />
                       </TableCell>
                       <TableCell>
-                        <NotificationStatusBadge
-                          status={notification.status}
-                        />
+                        <NotificationStatusBadge status={notification.status} />
                       </TableCell>
                       <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
                         {formatDateTime(notification.createdAt, timeZone)}
@@ -460,9 +455,7 @@ export function NotificationList() {
                               size="sm"
                               variant="outline"
                               disabled={retryingId === notification.id}
-                              onClick={() =>
-                                void handleRetry(notification.id)
-                              }
+                              onClick={() => void handleRetry(notification.id)}
                             >
                               {retryingId === notification.id
                                 ? "Retrying…"
@@ -489,9 +482,7 @@ export function NotificationList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage <= 1}
-                  onClick={() =>
-                    updateParams({ page: String(safePage - 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage - 1) })}
                 >
                   Previous
                 </Button>
@@ -500,9 +491,7 @@ export function NotificationList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage >= totalPages}
-                  onClick={() =>
-                    updateParams({ page: String(safePage + 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage + 1) })}
                 >
                   Next
                 </Button>

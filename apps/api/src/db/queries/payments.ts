@@ -7,7 +7,10 @@ import {
   type PaymentStatus,
 } from '../schema/payment.js';
 
-export type DbExecutor = Pick<typeof db, 'insert' | 'update' | 'select' | 'delete'>;
+export type DbExecutor = Pick<
+  typeof db,
+  'insert' | 'update' | 'select' | 'delete'
+>;
 
 export type CreatePaymentInput = {
   id: string;

@@ -1,15 +1,12 @@
-import { LuCheck, LuStar } from "react-icons/lu"
+import { LuCheck, LuStar } from "react-icons/lu";
 
-import {
-  Card,
-  CardContent,
-} from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card";
 
 const benefits = [
   "14-day free trial",
   "No credit card required",
   "Unlimited technicians",
-] as const
+] as const;
 
 export function SignupPanel() {
   return (
@@ -26,7 +23,10 @@ export function SignupPanel() {
 
       <Card className="max-w-md rounded-2xl shadow-sm">
         <CardContent className="flex flex-col gap-4 pt-6">
-          <div className="flex items-center gap-1 text-warning" aria-label="5 out of 5 stars">
+          <div
+            className="flex items-center gap-1 text-warning"
+            aria-label="5 out of 5 stars"
+          >
             {Array.from({ length: 5 }).map((_, index) => (
               <LuStar
                 key={index}
@@ -58,7 +58,10 @@ export function SignupPanel() {
 
       <ul className="flex max-w-md flex-col gap-3">
         {benefits.map((benefit) => (
-          <li key={benefit} className="flex items-center gap-2.5 text-sm text-foreground">
+          <li
+            key={benefit}
+            className="flex items-center gap-2.5 text-sm text-foreground"
+          >
             <span className="flex size-5 items-center justify-center rounded-full bg-success/15 text-success">
               <LuCheck className="size-3.5" aria-hidden="true" />
             </span>
@@ -67,5 +70,5 @@ export function SignupPanel() {
         ))}
       </ul>
     </div>
-  )
+  );
 }

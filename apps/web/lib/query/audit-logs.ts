@@ -6,10 +6,7 @@ import { getAuditLog, listAuditLogs } from "@/lib/api/audit-logs";
 import { ApiError } from "@/lib/api";
 import { queryKeys } from "@/lib/query/keys";
 import { getServerQueryState } from "@/lib/query/query-state";
-import type {
-  AuditLogListResponse,
-  ListAuditLogsQuery,
-} from "@/lib/types";
+import type { AuditLogListResponse, ListAuditLogsQuery } from "@/lib/types";
 
 function listFilterKey(query?: ListAuditLogsQuery) {
   return {
@@ -25,16 +22,9 @@ function listFilterKey(query?: ListAuditLogsQuery) {
 }
 
 export const auditLogQueries = {
-  list: (
-    organizationId: string,
-    query?: ListAuditLogsQuery,
-    enabled = true,
-  ) =>
+  list: (organizationId: string, query?: ListAuditLogsQuery, enabled = true) =>
     queryOptions({
-      queryKey: queryKeys.auditLogs.list(
-        organizationId,
-        listFilterKey(query),
-      ),
+      queryKey: queryKeys.auditLogs.list(organizationId, listFilterKey(query)),
       queryFn: () => listAuditLogs(organizationId, query),
       enabled: Boolean(organizationId) && enabled,
       retry(failureCount, error) {
@@ -74,14 +64,13 @@ export function useAuditLogsQuery(
         }
       : limitOrQuery;
 
-  const result = useQuery(
-    auditLogQueries.list(organizationId, query, enabled),
-  );
+  const result = useQuery(auditLogQueries.list(organizationId, query, enabled));
   const state = getServerQueryState(
     result,
     (data) => data.auditLogs.length === 0,
   );
-  const forbidden = result.error instanceof ApiError && result.error.isForbidden;
+  const forbidden =
+    result.error instanceof ApiError && result.error.isForbidden;
 
   return {
     ...result,
@@ -100,7 +89,8 @@ export function useAuditLogQuery(
     auditLogQueries.detail(organizationId, auditLogId, enabled),
   );
   const state = getServerQueryState(result);
-  const forbidden = result.error instanceof ApiError && result.error.isForbidden;
+  const forbidden =
+    result.error instanceof ApiError && result.error.isForbidden;
 
   return {
     ...result,

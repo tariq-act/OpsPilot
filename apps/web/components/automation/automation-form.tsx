@@ -186,7 +186,10 @@ function validateRule(input: {
           return `Action ${index + 1}, line ${itemIndex + 1}: unit price must be a decimal with up to 2 places.`;
         }
       }
-      if (action.discount?.trim() && !MONEY_PATTERN.test(action.discount.trim())) {
+      if (
+        action.discount?.trim() &&
+        !MONEY_PATTERN.test(action.discount.trim())
+      ) {
         return `Action ${index + 1}: discount must be a decimal with up to 2 places.`;
       }
       if (action.tax?.trim() && !MONEY_PATTERN.test(action.tax.trim())) {
@@ -259,7 +262,9 @@ export function AutomationRuleFormDialog({
     setTriggerEvent(next);
     const allowedFields = new Set(CONDITION_FIELDS[next]);
     setConditions((prev) =>
-      prev.filter((row) => allowedFields.has(row.field as AutomationConditionField)),
+      prev.filter((row) =>
+        allowedFields.has(row.field as AutomationConditionField),
+      ),
     );
     const allowedActions = new Set(PERMITTED_ACTIONS[next]);
     setActions((prev) => {
@@ -348,7 +353,9 @@ export function AutomationRuleFormDialog({
       >
         <DialogHeader>
           <DialogTitle>
-            {mode === "create" ? "Create automation rule" : "Edit automation rule"}
+            {mode === "create"
+              ? "Create automation rule"
+              : "Edit automation rule"}
           </DialogTitle>
           <DialogDescription>
             Choose when the rule runs, optional conditions, and the actions to
@@ -374,7 +381,9 @@ export function AutomationRuleFormDialog({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="automation-description">Description (optional)</Label>
+            <Label htmlFor="automation-description">
+              Description (optional)
+            </Label>
             <Textarea
               id="automation-description"
               value={description}
@@ -413,8 +422,8 @@ export function AutomationRuleFormDialog({
                   Conditions (optional)
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Limit when the rule runs. Leave empty to run for every matching
-                  event.
+                  Limit when the rule runs. Leave empty to run for every
+                  matching event.
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -452,7 +461,8 @@ export function AutomationRuleFormDialog({
 
             {conditions.length === 0 ? (
               <p className="mt-3 text-sm text-muted-foreground">
-                No conditions. The rule runs for every {AUTOMATION_TRIGGER_LABEL[triggerEvent].toLowerCase()} event.
+                No conditions. The rule runs for every{" "}
+                {AUTOMATION_TRIGGER_LABEL[triggerEvent].toLowerCase()} event.
               </p>
             ) : (
               <ul className="mt-3 flex flex-col gap-3">
@@ -619,8 +629,7 @@ export function AutomationRuleFormDialog({
                                 ? {
                                     ...row,
                                     channel:
-                                      (value as NotificationChannel) ??
-                                      "EMAIL",
+                                      (value as NotificationChannel) ?? "EMAIL",
                                   }
                                 : row,
                             ),
@@ -793,8 +802,8 @@ export function AutomationRuleFormDialog({
                                   ? {
                                       ...row,
                                       items: [
-                                        ...((row.items as ItemDraft[] | undefined) ??
-                                          []),
+                                        ...((row.items as
+                                          ItemDraft[] | undefined) ?? []),
                                         emptyItem(),
                                       ],
                                     }
@@ -822,8 +831,8 @@ export function AutomationRuleFormDialog({
                                     prev.map((row, index) => {
                                       if (index !== actionIndex) return row;
                                       const items = [
-                                        ...((row.items as ItemDraft[] | undefined) ??
-                                          []),
+                                        ...((row.items as
+                                          ItemDraft[] | undefined) ?? []),
                                       ];
                                       items[itemIndex] = {
                                         ...items[itemIndex]!,
@@ -853,8 +862,8 @@ export function AutomationRuleFormDialog({
                                     prev.map((row, index) => {
                                       if (index !== actionIndex) return row;
                                       const items = [
-                                        ...((row.items as ItemDraft[] | undefined) ??
-                                          []),
+                                        ...((row.items as
+                                          ItemDraft[] | undefined) ?? []),
                                       ];
                                       items[itemIndex] = {
                                         ...items[itemIndex]!,
@@ -874,8 +883,8 @@ export function AutomationRuleFormDialog({
                                     prev.map((row, index) => {
                                       if (index !== actionIndex) return row;
                                       const items = [
-                                        ...((row.items as ItemDraft[] | undefined) ??
-                                          []),
+                                        ...((row.items as
+                                          ItemDraft[] | undefined) ?? []),
                                       ];
                                       items[itemIndex] = {
                                         ...items[itemIndex]!,
@@ -895,8 +904,8 @@ export function AutomationRuleFormDialog({
                                     prev.map((row, index) => {
                                       if (index !== actionIndex) return row;
                                       const items = [
-                                        ...((row.items as ItemDraft[] | undefined) ??
-                                          []),
+                                        ...((row.items as
+                                          ItemDraft[] | undefined) ?? []),
                                       ];
                                       items[itemIndex] = {
                                         ...items[itemIndex]!,
@@ -920,11 +929,9 @@ export function AutomationRuleFormDialog({
                                     prev.map((row, index) => {
                                       if (index !== actionIndex) return row;
                                       const items = (
-                                        (row.items as ItemDraft[] | undefined) ??
-                                        []
-                                      ).filter(
-                                        (_, idx) => idx !== itemIndex,
-                                      );
+                                        (row.items as
+                                          ItemDraft[] | undefined) ?? []
+                                      ).filter((_, idx) => idx !== itemIndex);
                                       return { ...row, items };
                                     }),
                                   )

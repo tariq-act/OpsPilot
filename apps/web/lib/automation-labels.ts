@@ -52,11 +52,7 @@ export const PERMITTED_ACTIONS: Record<
   AutomationTrigger,
   readonly AutomationActionType[]
 > = {
-  JOB_COMPLETED: [
-    "CREATE_INVOICE",
-    "SEND_NOTIFICATION",
-    "SCHEDULE_FOLLOW_UP",
-  ],
+  JOB_COMPLETED: ["CREATE_INVOICE", "SEND_NOTIFICATION", "SCHEDULE_FOLLOW_UP"],
   INVOICE_SENT: [
     "SEND_NOTIFICATION",
     "SCHEDULE_FOLLOW_UP",
@@ -105,9 +101,7 @@ export function summarizeActions(actions: AutomationAction[]): string {
 
 export function conditionFieldLabel(field: string): string {
   if (field in AUTOMATION_CONDITION_FIELD_LABEL) {
-    return AUTOMATION_CONDITION_FIELD_LABEL[
-      field as AutomationConditionField
-    ];
+    return AUTOMATION_CONDITION_FIELD_LABEL[field as AutomationConditionField];
   }
   return field;
 }

@@ -90,10 +90,9 @@ export function DispatchBoard() {
 
   const technicianLabelById = useMemo(() => {
     const memberByUserId = new Map(
-      membersQuery.members.map((member) => [
-        member.userId,
-        member.userName,
-      ] as const),
+      membersQuery.members.map(
+        (member) => [member.userId, member.userName] as const,
+      ),
     );
     const map = new Map<string, string>();
     for (const technician of techniciansQuery.technicians) {
@@ -248,7 +247,9 @@ export function DispatchBoard() {
           <div className="min-w-[12rem]">
             <DatePicker
               value={selectedDate}
-              onChange={(date) => setDate(date ? addLocalDays(date, 0) : todayLocal())}
+              onChange={(date) =>
+                setDate(date ? addLocalDays(date, 0) : todayLocal())
+              }
               placeholder="Select day"
             />
           </div>
@@ -495,7 +496,9 @@ export function DispatchBoard() {
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="dispatch-complete-summary">Completion summary</Label>
+            <Label htmlFor="dispatch-complete-summary">
+              Completion summary
+            </Label>
             <Textarea
               id="dispatch-complete-summary"
               value={completionSummary}

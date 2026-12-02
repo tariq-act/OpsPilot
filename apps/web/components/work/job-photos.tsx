@@ -12,10 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatDateTime } from "@/lib/format";
-import {
-  JOB_PHOTO_KIND_LABEL,
-  JOB_PHOTO_KINDS,
-} from "@/lib/job-photo-kind";
+import { JOB_PHOTO_KIND_LABEL, JOB_PHOTO_KINDS } from "@/lib/job-photo-kind";
 import { toUserErrorMessage } from "@/lib/query/errors";
 import {
   useJobPhotoContentQuery,
@@ -180,7 +177,9 @@ export function JobPhotos({
             ) : null}
           </div>
         ) : photos.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No photos uploaded yet.</p>
+          <p className="text-sm text-muted-foreground">
+            No photos uploaded yet.
+          </p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {photos.map((photo) => (
@@ -211,11 +210,7 @@ function JobPhotoThumb({
   photo: JobPhoto;
   timeZone: string;
 }) {
-  const contentQuery = useJobPhotoContentQuery(
-    organizationId,
-    jobId,
-    photo.id,
-  );
+  const contentQuery = useJobPhotoContentQuery(organizationId, jobId, photo.id);
 
   const objectUrl = useMemo(() => {
     if (!contentQuery.data) return null;

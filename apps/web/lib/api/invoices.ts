@@ -67,22 +67,18 @@ export function sendInvoice(
   organizationId: string,
   id: string,
 ): Promise<InvoiceResponse> {
-  return api.post<InvoiceResponse>(
-    `/invoices/${id}/send`,
-    undefined,
-    { headers: organizationHeaders(organizationId) },
-  );
+  return api.post<InvoiceResponse>(`/invoices/${id}/send`, undefined, {
+    headers: organizationHeaders(organizationId),
+  });
 }
 
 export function voidInvoice(
   organizationId: string,
   id: string,
 ): Promise<InvoiceResponse> {
-  return api.post<InvoiceResponse>(
-    `/invoices/${id}/void`,
-    undefined,
-    { headers: organizationHeaders(organizationId) },
-  );
+  return api.post<InvoiceResponse>(`/invoices/${id}/void`, undefined, {
+    headers: organizationHeaders(organizationId),
+  });
 }
 
 export function listInvoicePayments(
@@ -99,9 +95,7 @@ export function createInvoicePayment(
   invoiceId: string,
   body: CreatePaymentInput,
 ): Promise<PaymentResponse> {
-  return api.post<PaymentResponse>(
-    `/invoices/${invoiceId}/payments`,
-    body,
-    { headers: organizationHeaders(organizationId) },
-  );
+  return api.post<PaymentResponse>(`/invoices/${invoiceId}/payments`, body, {
+    headers: organizationHeaders(organizationId),
+  });
 }

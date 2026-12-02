@@ -6,10 +6,7 @@ import {
 } from '../db/queries/index.js';
 import type { AutomationTrigger } from '../db/schema/automation.js';
 import type { AutomationExecutionInput } from '../db/schema/automation.js';
-import {
-  automationDepth,
-  MAX_AUTOMATION_DEPTH,
-} from './automation.context.js';
+import { automationDepth, MAX_AUTOMATION_DEPTH } from './automation.context.js';
 import {
   EVENT_ID_PATTERN,
   idempotencyKeyFor,

@@ -63,11 +63,7 @@ export class FollowUpsController {
     @OrganizationId() organizationId: string,
     @Body() body: CreateFollowUpDto,
   ): Promise<FollowUpResponseDto> {
-    return this.followUpsService.create(
-      session.user.id,
-      organizationId,
-      body,
-    );
+    return this.followUpsService.create(session.user.id, organizationId, body);
   }
 
   @Get()
@@ -81,11 +77,7 @@ export class FollowUpsController {
     @OrganizationId() organizationId: string,
     @Query() query: ListFollowUpsQueryDto,
   ): Promise<FollowUpListResponseDto> {
-    return this.followUpsService.list(
-      session.user.id,
-      organizationId,
-      query,
-    );
+    return this.followUpsService.list(session.user.id, organizationId, query);
   }
 
   @Get(':id')
@@ -100,11 +92,7 @@ export class FollowUpsController {
     @OrganizationId() organizationId: string,
     @Param('id') id: string,
   ): Promise<FollowUpResponseDto> {
-    return this.followUpsService.getById(
-      session.user.id,
-      organizationId,
-      id,
-    );
+    return this.followUpsService.getById(session.user.id, organizationId, id);
   }
 
   @Patch(':id')

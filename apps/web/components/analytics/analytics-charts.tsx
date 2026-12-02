@@ -36,10 +36,7 @@ export function HorizontalBarsChart({
 
   return (
     <section
-      className={cn(
-        "rounded-2xl border border-border bg-card p-5",
-        className,
-      )}
+      className={cn("rounded-2xl border border-border bg-card p-5", className)}
       aria-labelledby={`${title.replace(/\s+/g, "-").toLowerCase()}-heading`}
     >
       <h2
@@ -55,7 +52,10 @@ export function HorizontalBarsChart({
       {isLoading ? (
         <div className="mt-4 flex flex-col gap-3" aria-busy="true">
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="h-8 animate-pulse rounded-md bg-muted" />
+            <div
+              key={index}
+              className="h-8 animate-pulse rounded-md bg-muted"
+            />
           ))}
           <span className="sr-only">Loading {title}</span>
         </div>
@@ -86,7 +86,9 @@ export function HorizontalBarsChart({
         <ul className="mt-4 flex flex-col gap-3" role="list">
           {data.map((row) => {
             const width =
-              max > 0 ? Math.max((row.value / max) * 100, row.value > 0 ? 4 : 0) : 0;
+              max > 0
+                ? Math.max((row.value / max) * 100, row.value > 0 ? 4 : 0)
+                : 0;
             return (
               <li key={row.id}>
                 <div className="mb-1 flex items-baseline justify-between gap-2">
@@ -144,10 +146,7 @@ export function VerticalBarsChart({
 
   return (
     <section
-      className={cn(
-        "rounded-2xl border border-border bg-card p-5",
-        className,
-      )}
+      className={cn("rounded-2xl border border-border bg-card p-5", className)}
       aria-labelledby={headingId}
     >
       <h2 id={headingId} className="text-sm font-semibold text-foreground">
@@ -158,10 +157,7 @@ export function VerticalBarsChart({
       ) : null}
 
       {isLoading ? (
-        <div
-          className="mt-6 flex h-40 items-end gap-2"
-          aria-busy="true"
-        >
+        <div className="mt-6 flex h-40 items-end gap-2" aria-busy="true">
           {Array.from({ length: 8 }).map((_, index) => (
             <div
               key={index}

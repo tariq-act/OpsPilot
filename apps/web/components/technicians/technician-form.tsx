@@ -39,11 +39,7 @@ import type {
 } from "@/lib/types";
 
 const EMPLOYEE_CODE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
-const STATUS_OPTIONS: TechnicianStatus[] = [
-  "ACTIVE",
-  "INACTIVE",
-  "SUSPENDED",
-];
+const STATUS_OPTIONS: TechnicianStatus[] = ["ACTIVE", "INACTIVE", "SUSPENDED"];
 
 type CreateErrors = Partial<Record<keyof CreateTechnicianInput, string>>;
 type EditErrors = Partial<Record<keyof UpdateTechnicianInput, string>>;
@@ -250,7 +246,9 @@ export function TechnicianCreateDialog({
                 placeholder="Optional"
               />
               {errors.employeeCode ? (
-                <p className="text-xs text-destructive">{errors.employeeCode}</p>
+                <p className="text-xs text-destructive">
+                  {errors.employeeCode}
+                </p>
               ) : null}
             </div>
             <div className="flex flex-col gap-2">
@@ -381,9 +379,7 @@ export function TechnicianEditDialog({
       phone: phone.trim() || null,
       bio: bio.trim() || null,
       status,
-      hireDate: hireDate.trim()
-        ? fromDateInputValue(hireDate) ?? null
-        : null,
+      hireDate: hireDate.trim() ? (fromDateInputValue(hireDate) ?? null) : null,
     };
 
     const nextErrors = validateUpdate(body);
@@ -440,7 +436,9 @@ export function TechnicianEditDialog({
                 aria-invalid={Boolean(errors.employeeCode)}
               />
               {errors.employeeCode ? (
-                <p className="text-xs text-destructive">{errors.employeeCode}</p>
+                <p className="text-xs text-destructive">
+                  {errors.employeeCode}
+                </p>
               ) : null}
             </div>
             <div className="flex flex-col gap-2">

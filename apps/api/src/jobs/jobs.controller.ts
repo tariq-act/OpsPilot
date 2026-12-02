@@ -57,10 +57,7 @@ import {
   JobPhotoListResponseDto,
   JobPhotoResponseDto,
 } from './dto/execution-response.dto.js';
-import {
-  JobListResponseDto,
-  JobResponseDto,
-} from './dto/job-response.dto.js';
+import { JobListResponseDto, JobResponseDto } from './dto/job-response.dto.js';
 import { ListJobsQueryDto } from './dto/list-jobs-query.dto.js';
 import { ScheduleJobDto } from './dto/schedule-job.dto.js';
 import { UpdateAssignmentDto } from './dto/update-assignment.dto.js';
@@ -280,12 +277,7 @@ export class JobsController {
     @Param('id') id: string,
     @Body() body: ScheduleJobDto,
   ): Promise<ScheduleJobResponseDto> {
-    return this.jobsService.schedule(
-      session.user.id,
-      organizationId,
-      id,
-      body,
-    );
+    return this.jobsService.schedule(session.user.id, organizationId, id, body);
   }
 
   @Put(':id/schedule')
@@ -561,12 +553,7 @@ export class JobsController {
     @Param('id') id: string,
     @Body() body: UpdateJobDto,
   ): Promise<JobResponseDto> {
-    return this.jobsService.update(
-      session.user.id,
-      organizationId,
-      id,
-      body,
-    );
+    return this.jobsService.update(session.user.id, organizationId, id, body);
   }
 
   @Delete(':id')

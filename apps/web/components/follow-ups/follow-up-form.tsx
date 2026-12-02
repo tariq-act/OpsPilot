@@ -23,10 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  FOLLOW_UP_TYPES,
-  FOLLOW_UP_TYPE_LABEL,
-} from "@/lib/follow-up-labels";
+import { FOLLOW_UP_TYPES, FOLLOW_UP_TYPE_LABEL } from "@/lib/follow-up-labels";
 import { shortId } from "@/lib/format";
 import { useCustomersQuery } from "@/lib/query/customers";
 import { toUserErrorMessage } from "@/lib/query/errors";
@@ -169,10 +166,7 @@ export function FollowUpCreateDialog({
 
           <div className="flex flex-col gap-2">
             <Label>Related job (optional)</Label>
-            <Select
-              value={jobId}
-              onValueChange={(value) => onJobChange(value)}
-            >
+            <Select value={jobId} onValueChange={(value) => onJobChange(value)}>
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="No related job" />
               </SelectTrigger>

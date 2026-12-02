@@ -63,10 +63,7 @@ export const analyticsQueries = {
 
   technicians: (organizationId: string, query?: AnalyticsPageQuery) =>
     queryOptions({
-      queryKey: queryKeys.analytics.technicians(
-        organizationId,
-        pageKey(query),
-      ),
+      queryKey: queryKeys.analytics.technicians(organizationId, pageKey(query)),
       queryFn: () => getAnalyticsTechnicians(organizationId, query),
       enabled: Boolean(organizationId),
     }),

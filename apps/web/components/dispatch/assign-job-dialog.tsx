@@ -270,11 +270,7 @@ function AssignJobDialogBody({
           >
             Cancel
           </Button>
-          <Button
-            type="button"
-            onClick={requestSubmit}
-            disabled={pending}
-          >
+          <Button type="button" onClick={requestSubmit} disabled={pending}>
             Review
           </Button>
         </DialogFooter>

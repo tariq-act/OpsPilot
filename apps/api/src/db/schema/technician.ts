@@ -55,5 +55,4 @@ export const technician = pgTable.withRLS(
 );
 
 export type Technician = typeof technician.$inferSelect;
-export type TechnicianStatus =
-  (typeof technicianStatusEnum.enumValues)[number];
+export type TechnicianStatus = (typeof technicianStatusEnum.enumValues)[number];

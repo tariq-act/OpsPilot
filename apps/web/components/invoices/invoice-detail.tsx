@@ -376,8 +376,7 @@ export function InvoiceDetail({ id }: { id: string }) {
           <div className="mt-4 h-16 animate-pulse rounded-md bg-muted" />
         ) : paymentsQuery.server.isError ? (
           <p role="alert" className="mt-4 text-sm text-destructive">
-            {paymentsQuery.server.error?.message ??
-              "Unable to load payments."}
+            {paymentsQuery.server.error?.message ?? "Unable to load payments."}
           </p>
         ) : paymentsQuery.payments.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">
@@ -396,7 +395,10 @@ export function InvoiceDetail({ id }: { id: string }) {
                     {PAYMENT_METHOD_LABEL[payment.method]}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {formatDateTime(payment.paidAt ?? payment.createdAt, timeZone)}
+                    {formatDateTime(
+                      payment.paidAt ?? payment.createdAt,
+                      timeZone,
+                    )}
                     {payment.transactionId
                       ? ` · Ref ${payment.transactionId}`
                       : ""}

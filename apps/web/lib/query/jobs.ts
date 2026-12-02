@@ -158,8 +158,7 @@ export const jobQueries = {
     queryOptions({
       queryKey: queryKeys.jobs.photoContent(organizationId, id, photoId),
       queryFn: () => getJobPhotoContent(organizationId, id, photoId),
-      enabled:
-        Boolean(organizationId) && Boolean(id) && Boolean(photoId),
+      enabled: Boolean(organizationId) && Boolean(id) && Boolean(photoId),
       staleTime: 5 * 60 * 1000,
     }),
 };
@@ -241,10 +240,7 @@ export function useJobNotesQuery(organizationId: string, id: string) {
 
 export function useJobPhotosQuery(organizationId: string, id: string) {
   const result = useQuery(jobQueries.photos(organizationId, id));
-  const state = getServerQueryState(
-    result,
-    (data) => data.photos.length === 0,
-  );
+  const state = getServerQueryState(result, (data) => data.photos.length === 0);
 
   return {
     ...result,
@@ -262,10 +258,7 @@ export function useJobPhotoContentQuery(
   const result = useQuery({
     ...jobQueries.photoContent(organizationId, id, photoId),
     enabled:
-      enabled &&
-      Boolean(organizationId) &&
-      Boolean(id) &&
-      Boolean(photoId),
+      enabled && Boolean(organizationId) && Boolean(id) && Boolean(photoId),
   });
 
   return result;
@@ -352,13 +345,8 @@ export function useAssignTechniciansMutation(organizationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      id,
-      body,
-    }: {
-      id: string;
-      body: AssignTechniciansInput;
-    }) => assignTechnicians(organizationId, id, body),
+    mutationFn: ({ id, body }: { id: string; body: AssignTechniciansInput }) =>
+      assignTechnicians(organizationId, id, body),
     onSuccess: async (data) => {
       cacheJob(queryClient, organizationId, { job: data.job });
       await invalidateJobViews(queryClient, organizationId, data.job.id);
@@ -427,13 +415,8 @@ export function useUpdateJobProgressMutation(organizationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      id,
-      body,
-    }: {
-      id: string;
-      body: UpdateJobProgressInput;
-    }) => updateJobProgress(organizationId, id, body),
+    mutationFn: ({ id, body }: { id: string; body: UpdateJobProgressInput }) =>
+      updateJobProgress(organizationId, id, body),
     onSuccess: async (data) => {
       cacheJob(queryClient, organizationId, data);
       await invalidateJobViews(queryClient, organizationId, data.job.id);

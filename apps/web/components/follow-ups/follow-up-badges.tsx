@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 import type { FollowUpStatus, FollowUpType } from "@/lib/types";
 
 const statusClassName: Record<FollowUpStatus, string> = {
-  PENDING:
-    "border-status-new-border bg-status-new text-status-new-foreground",
+  PENDING: "border-status-new-border bg-status-new text-status-new-foreground",
   SCHEDULED:
     "border-status-scheduled-border bg-status-scheduled text-status-scheduled-foreground",
   COMPLETED:

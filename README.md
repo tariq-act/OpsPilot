@@ -290,9 +290,9 @@ before tests. After a fresh clone, run `bun run check-types` or
 
 GitHub Actions runs on every pull request and on every push to `main`.
 
-| Workflow | File | When |
-| -------- | ---- | ---- |
-| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every PR and every push to `main` |
+| Workflow | File                                                   | When                              |
+| -------- | ------------------------------------------------------ | --------------------------------- |
+| CI       | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every PR and every push to `main` |
 
 ### CI checks
 

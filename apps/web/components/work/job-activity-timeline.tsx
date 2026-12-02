@@ -35,10 +35,7 @@ export function JobActivityTimeline({
     return (
       <div className="flex flex-col gap-2">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-8 animate-pulse rounded-md bg-muted"
-          />
+          <div key={index} className="h-8 animate-pulse rounded-md bg-muted" />
         ))}
       </div>
     );
@@ -71,7 +68,9 @@ export function JobActivityTimeline({
                 : null}
             </p>
             {activity.message ? (
-              <p className="text-xs text-muted-foreground">{activity.message}</p>
+              <p className="text-xs text-muted-foreground">
+                {activity.message}
+              </p>
             ) : null}
             {actorNameById?.get(activity.actorUserId) ? (
               <p className="text-xs text-muted-foreground">

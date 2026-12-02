@@ -137,10 +137,7 @@ export async function findJobByRequestId(
     .select()
     .from(job)
     .where(
-      and(
-        eq(job.requestId, requestId),
-        eq(job.organizationId, organizationId),
-      ),
+      and(eq(job.requestId, requestId), eq(job.organizationId, organizationId)),
     )
     .limit(1);
 

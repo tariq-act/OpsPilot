@@ -90,10 +90,7 @@ export function JobDetail({ id }: { id: string }) {
   const detailQuery = useJobQuery(organizationId, id);
   const job = detailQuery.job;
 
-  const customerQuery = useCustomerQuery(
-    organizationId,
-    job?.customerId ?? "",
-  );
+  const customerQuery = useCustomerQuery(organizationId, job?.customerId ?? "");
   const requestQuery = useServiceRequestQuery(
     organizationId,
     job?.requestId ?? "",
@@ -142,10 +139,9 @@ export function JobDetail({ id }: { id: string }) {
 
   const technicianLabelById = useMemo(() => {
     const memberByUserId = new Map(
-      membersQuery.members.map((member) => [
-        member.userId,
-        member.userName,
-      ] as const),
+      membersQuery.members.map(
+        (member) => [member.userId, member.userName] as const,
+      ),
     );
     const map = new Map<string, string>();
     for (const technician of techniciansQuery.technicians) {
@@ -422,18 +418,14 @@ export function JobDetail({ id }: { id: string }) {
     ? getPrimaryJobActionLabel(job.status)
     : getPrimaryExecutionActionLabel(job.status);
   const canCancel =
-    isManager &&
-    job.status !== "COMPLETED" &&
-    job.status !== "CANCELLED";
+    isManager && job.status !== "COMPLETED" && job.status !== "CANCELLED";
   const canReschedule =
     isManager &&
     job.status !== "DRAFT" &&
     job.status !== "COMPLETED" &&
     job.status !== "CANCELLED";
   const canManageAssignment =
-    isManager &&
-    job.status !== "COMPLETED" &&
-    job.status !== "CANCELLED";
+    isManager && job.status !== "COMPLETED" && job.status !== "CANCELLED";
 
   return (
     <div className="flex flex-col gap-6">
@@ -818,9 +810,7 @@ export function JobDetail({ id }: { id: string }) {
 
       <section className="rounded-2xl border border-border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-foreground">
-            Technicians
-          </h2>
+          <h2 className="text-sm font-semibold text-foreground">Technicians</h2>
         </div>
         {assignmentsQuery.server.isLoading ? (
           <div className="mt-4 h-10 animate-pulse rounded-md bg-muted" />

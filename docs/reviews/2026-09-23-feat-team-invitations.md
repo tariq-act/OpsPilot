@@ -11,7 +11,8 @@ This PR adds team invitation and member-management endpoints to the Organization
 ## Major
 
 ### 🟠 Race-to-500 in `acceptInvitation` transaction error path, `apps/api/src/db/queries/members.ts:259` + `apps/api/src/organizations/organizations.service.ts:385-398`
-**Problem**: The `acceptInvitation` DB function inserts the membership row and *then* updates the invitation with a `WHERE status = 'PENDING' AND expires_at > now()` guard. If the invitation became non-pending between the service-level checks (lines 308-360) and the transaction (a concurrent accept, admin revocation, or expiry), `invitation` is `undefined`, and the function throws `Error('Invitation is no longer pending')`. Back in the service, the generic `catch` block does not recognise this error—it is not a unique-violation—so it falls through to `throw new InternalServerErrorException(...)` (500). The client sees "Unable to accept invitation" instead of a meaningful 409 "Invitation is no longer pending".
+
+**Problem**: The `acceptInvitation` DB function inserts the membership row and _then_ updates the invitation with a `WHERE status = 'PENDING' AND expires_at > now()` guard. If the invitation became non-pending between the service-level checks (lines 308-360) and the transaction (a concurrent accept, admin revocation, or expiry), `invitation` is `undefined`, and the function throws `Error('Invitation is no longer pending')`. Back in the service, the generic `catch` block does not recognise this error—it is not a unique-violation—so it falls through to `throw new InternalServerErrorException(...)` (500). The client sees "Unable to accept invitation" instead of a meaningful 409 "Invitation is no longer pending".
 
 **Why it matters**: The race window is small, but when it fires (especially under automated email-link clicking) the 500 hides the real cause, triggers error-alerting, and makes debugging difficult. Data is safe (transaction rolls back), but the HTTP contract is wrong.
 
@@ -20,26 +21,31 @@ This PR adds team invitation and member-management endpoints to the Organization
 ## Minor
 
 ### 🟡 Missing self-modification guard in `updateMember`, `apps/api/src/organizations/organizations.service.ts:200-256`
-**Problem**: `removeMember` correctly prevents `target.userId === actorUserId`, but `updateMember` has no equivalent check. An ADMIN can suspend or demote *themselves* via `PATCH /organizations/:orgId/members/:memberId`, locking themselves out of management. The OWNER can fix it, but it's an unnecessary footgun.
+
+**Problem**: `removeMember` correctly prevents `target.userId === actorUserId`, but `updateMember` has no equivalent check. An ADMIN can suspend or demote _themselves_ via `PATCH /organizations/:orgId/members/:memberId`, locking themselves out of management. The OWNER can fix it, but it's an unnecessary footgun.
 
 **Suggested fix**: Add the same self-check: if the target's `userId` equals `actorUserId`, reject with a 400 "Cannot modify your own membership".
 
 ### 🟡 `findMemberEmailCollision` fetches all members for a single email check, `apps/api/src/organizations/organizations.service.ts:430-437`
+
 **Problem**: The method calls `listMembersForOrganization` (full join + fetch) then does an in-memory `Array.some` for the email. For a 5-person org this is fine; for larger orgs it pulls unnecessary data over the wire.
 
 **Suggested fix**: Add a targeted query in `members.ts`, e.g. `findMemberByOrgAndEmail(organizationId, email)` that joins `organization_member` with `user` filtering on `lower(user.email) = lower(?)` and returns at most one row.
 
 ### 🟡 Duplicate role-guard logic: `isSafeInviteRole` vs `isInvitableRole`, `apps/api/src/organizations/organizations.service.ts:401-403` vs `apps/api/src/db/queries/members.ts:28-30`
+
 **Problem**: The service defines a private `isSafeInviteRole` that hard-codes the same three roles as `isInvitableRole` already exported from `members.ts`. Two copies means they can drift silently.
 
 **Suggested fix**: Delete `isSafeInviteRole` and import `isInvitableRole` (already imported in the barrel but unused in the service).
 
 ### 🟡 No endpoints to list or revoke invitations, `apps/api/src/organizations/invitations.controller.ts`
+
 **Problem**: The schema supports `REVOKED` status, but there is no `GET /organizations/:orgId/invitations` to see pending invitations or `DELETE`/`PATCH` to revoke one. An OWNER/ADMIN cannot review or cancel outstanding invitations, which the spec implies ("invitations email+role with expiration/status").
 
 **Suggested fix**: Add `listInvitations` (filtered to org, OWNER/ADMIN-gated) and `revokeInvitation` endpoints in a follow-up, or document this as intentionally deferred.
 
 ### 🟡 `listMembersForOrganization` returns unbounded results, `apps/api/src/db/queries/members.ts:63-81`
+
 **Problem**: No pagination on the member list. For field-service organisations this is likely fine near-term, but it diverges from typical API best practice and will need retrofitting.
 
 **Suggested fix**: Accept optional `limit`/`offset` (or cursor) params and surface them in the controller. Can be deferred if orgs stay small.

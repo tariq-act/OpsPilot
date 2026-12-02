@@ -15,9 +15,7 @@ import {
 export const REVENUE_TREND_PERIODS = ['day', 'week', 'month'] as const;
 
 @ValidatorConstraint({ name: 'analyticsDateRangeOrder', async: false })
-export class AnalyticsDateRangeOrderConstraint
-  implements ValidatorConstraintInterface
-{
+export class AnalyticsDateRangeOrderConstraint implements ValidatorConstraintInterface {
   validate(_value: unknown, args: ValidationArguments): boolean {
     const dto = args.object as { fromDate?: string; toDate?: string };
     if (!dto.fromDate || !dto.toDate) return true;

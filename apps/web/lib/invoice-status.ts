@@ -30,9 +30,7 @@ export function canEditInvoice(status: InvoiceStatus): boolean {
 
 export function canRecordPayment(status: InvoiceStatus): boolean {
   return (
-    status === "SENT" ||
-    status === "OVERDUE" ||
-    status === "PARTIALLY_PAID"
+    status === "SENT" || status === "OVERDUE" || status === "PARTIALLY_PAID"
   );
 }
 

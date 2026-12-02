@@ -8,10 +8,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { user } from './auth.js';
-import {
-  organization,
-  organizationMemberRoleEnum,
-} from './organization.js';
+import { organization, organizationMemberRoleEnum } from './organization.js';
 
 /**
  * Team invitations. Invitees become organization_member rows only after accept.
@@ -62,7 +59,6 @@ export const organizationInvitation = pgTable.withRLS(
   ],
 );
 
-export type OrganizationInvitation =
-  typeof organizationInvitation.$inferSelect;
+export type OrganizationInvitation = typeof organizationInvitation.$inferSelect;
 export type OrganizationInvitationStatus =
   (typeof organizationInvitationStatusEnum.enumValues)[number];

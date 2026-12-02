@@ -29,10 +29,9 @@ export function listAuditLogs(
   organizationId: string,
   query?: ListAuditLogsQuery,
 ): Promise<AuditLogListResponse> {
-  return api.get<AuditLogListResponse>(
-    `/audit-logs${toListParams(query)}`,
-    { headers: organizationHeaders(organizationId) },
-  );
+  return api.get<AuditLogListResponse>(`/audit-logs${toListParams(query)}`, {
+    headers: organizationHeaders(organizationId),
+  });
 }
 
 export function getAuditLog(

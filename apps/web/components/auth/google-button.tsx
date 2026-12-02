@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 
 function GoogleIcon() {
   return (
@@ -20,7 +20,7 @@ function GoogleIcon() {
         fill="#EA4335"
       />
     </svg>
-  )
+  );
 }
 
 export function GoogleButton() {
@@ -42,5 +42,5 @@ export function GoogleButton() {
         <span className="text-sm font-medium text-foreground">Coming soon</span>
       </div>
     </div>
-  )
+  );
 }

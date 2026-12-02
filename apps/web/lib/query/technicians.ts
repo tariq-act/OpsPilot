@@ -112,13 +112,8 @@ export function useUpdateTechnicianMutation(organizationId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      id,
-      body,
-    }: {
-      id: string;
-      body: UpdateTechnicianInput;
-    }) => updateTechnician(organizationId, id, body),
+    mutationFn: ({ id, body }: { id: string; body: UpdateTechnicianInput }) =>
+      updateTechnician(organizationId, id, body),
     onSuccess: async (data) => {
       cacheTechnician(queryClient, organizationId, data);
       await queryClient.invalidateQueries({

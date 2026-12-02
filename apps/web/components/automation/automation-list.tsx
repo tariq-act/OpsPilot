@@ -50,8 +50,7 @@ export function AutomationList() {
   const searchParams = useSearchParams();
 
   const triggerEvent = (searchParams.get("triggerEvent") ?? ALL) as
-    | AutomationTrigger
-    | typeof ALL;
+    AutomationTrigger | typeof ALL;
   const isActiveParam = searchParams.get("isActive") ?? ALL;
   const search = searchParams.get("q") ?? "";
   const createOpen = searchParams.get("create") === "1";
@@ -112,11 +111,7 @@ export function AutomationList() {
       if (!value || value === ALL) next.delete(key);
       else next.set(key, value);
     }
-    if (
-      "triggerEvent" in patch ||
-      "isActive" in patch ||
-      "q" in patch
-    ) {
+    if ("triggerEvent" in patch || "isActive" in patch || "q" in patch) {
       next.delete("page");
     }
     const query = next.toString();
@@ -300,9 +295,7 @@ export function AutomationList() {
                       </Link>
                       <p className="text-xs text-muted-foreground">
                         {shortId(rule.id)}
-                        {rule.description
-                          ? ` · ${rule.description}`
-                          : ""}
+                        {rule.description ? ` · ${rule.description}` : ""}
                       </p>
                     </TableCell>
                     <TableCell>
@@ -337,9 +330,7 @@ export function AutomationList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage <= 1}
-                  onClick={() =>
-                    updateParams({ page: String(safePage - 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage - 1) })}
                 >
                   Previous
                 </Button>
@@ -348,9 +339,7 @@ export function AutomationList() {
                   variant="outline"
                   size="sm"
                   disabled={safePage >= totalPages}
-                  onClick={() =>
-                    updateParams({ page: String(safePage + 1) })
-                  }
+                  onClick={() => updateParams({ page: String(safePage + 1) })}
                 >
                   Next
                 </Button>

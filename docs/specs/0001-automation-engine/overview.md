@@ -50,20 +50,20 @@ Authorized organization members can create and manage automation rules that exec
 
 ### Supported triggers
 
-| Trigger | Description |
-| --- | --- |
-| `JOB_COMPLETED` | A job has been completed. |
-| `INVOICE_SENT` | An invoice has been sent. |
-| `PAYMENT_RECEIVED` | A payment has succeeded. |
-| `FOLLOW_UP_DUE` | A follow-up has reached its due time. |
+| Trigger            | Description                           |
+| ------------------ | ------------------------------------- |
+| `JOB_COMPLETED`    | A job has been completed.             |
+| `INVOICE_SENT`     | An invoice has been sent.             |
+| `PAYMENT_RECEIVED` | A payment has succeeded.              |
+| `FOLLOW_UP_DUE`    | A follow-up has reached its due time. |
 
 ### Supported actions
 
-| Action | Description |
-| --- | --- |
-| `CREATE_INVOICE` | Create a draft invoice. |
-| `SEND_NOTIFICATION` | Send a notification through the existing notification service. |
-| `SCHEDULE_FOLLOW_UP` | Schedule a follow-up through the existing follow-up service. |
+| Action                  | Description                                                        |
+| ----------------------- | ------------------------------------------------------------------ |
+| `CREATE_INVOICE`        | Create a draft invoice.                                            |
+| `SEND_NOTIFICATION`     | Send a notification through the existing notification service.     |
+| `SCHEDULE_FOLLOW_UP`    | Schedule a follow-up through the existing follow-up service.       |
 | `SEND_PAYMENT_REMINDER` | Send a payment reminder through the existing notification service. |
 
 ### Execution requirements
@@ -159,10 +159,10 @@ This prevents nested automation ingress in the same asynchronous context. It is 
 
 The module split is intended to avoid circular dependencies between domain modules and automation execution services.
 
-| Module | File | Responsibility |
-| --- | --- | --- |
-| `AutomationCoreModule` | `apps/api/src/automation/automation-core.module.ts` | Rules API, ingress, queue, and core automation functionality. |
-| `AutomationModule` | `apps/api/src/automation/automation.module.ts` | Full automation runtime, including executor, worker, and scheduler. |
+| Module                 | File                                                | Responsibility                                                      |
+| ---------------------- | --------------------------------------------------- | ------------------------------------------------------------------- |
+| `AutomationCoreModule` | `apps/api/src/automation/automation-core.module.ts` | Rules API, ingress, queue, and core automation functionality.       |
+| `AutomationModule`     | `apps/api/src/automation/automation.module.ts`      | Full automation runtime, including executor, worker, and scheduler. |
 
 ### Dependency rules
 
@@ -213,17 +213,17 @@ FAILED
 
 Stores automation configuration and ownership.
 
-| Field | Purpose |
-| --- | --- |
-| `organizationId` | Organization that owns the rule. |
-| `name` | Rule name. |
-| `description` | Optional description. |
-| `triggerEvent` | Business event that activates the rule. |
-| `conditions` | JSONB condition configuration. |
-| `actions` | JSONB array of configured actions. |
-| `isActive` | Whether the rule is enabled. |
-| `createdBy` | User who created the rule. |
-| Timestamps | Creation and update metadata. |
+| Field            | Purpose                                 |
+| ---------------- | --------------------------------------- |
+| `organizationId` | Organization that owns the rule.        |
+| `name`           | Rule name.                              |
+| `description`    | Optional description.                   |
+| `triggerEvent`   | Business event that activates the rule. |
+| `conditions`     | JSONB condition configuration.          |
+| `actions`        | JSONB array of configured actions.      |
+| `isActive`       | Whether the rule is enabled.            |
+| `createdBy`      | User who created the rule.              |
+| Timestamps       | Creation and update metadata.           |
 
 Example condition structure:
 
@@ -248,20 +248,20 @@ RLS is enabled according to the supplied overview. Verify that policies are actu
 
 Tracks individual automation executions.
 
-| Field | Purpose |
-| --- | --- |
-| `organizationId` | Organization associated with the execution. |
-| `ruleId` | Associated automation rule. |
-| `eventId` | Identifier of the triggering event. |
-| `status` | Current execution status. |
-| `input` | Operational identifiers required for execution. |
-| `result` | Execution result. |
-| `error` | Execution error information. |
+| Field            | Purpose                                          |
+| ---------------- | ------------------------------------------------ |
+| `organizationId` | Organization associated with the execution.      |
+| `ruleId`         | Associated automation rule.                      |
+| `eventId`        | Identifier of the triggering event.              |
+| `status`         | Current execution status.                        |
+| `input`          | Operational identifiers required for execution.  |
+| `result`         | Execution result.                                |
+| `error`          | Execution error information.                     |
 | `idempotencyKey` | Key used to prevent duplicate execution records. |
-| `attemptCount` | Number of execution attempts. |
-| `startedAt` | Execution start time. |
-| `completedAt` | Execution completion time. |
-| Timestamps | Creation and update metadata. |
+| `attemptCount`   | Number of execution attempts.                    |
+| `startedAt`      | Execution start time.                            |
+| `completedAt`    | Execution completion time.                       |
+| Timestamps       | Creation and update metadata.                    |
 
 Data-integrity details in the supplied overview:
 
@@ -281,23 +281,23 @@ The migration is described as creating the automation tables and enums, adding c
 
 Location: `apps/api/src/db/queries/automation.ts`
 
-| Function | Responsibility |
-| --- | --- |
-| `createAutomationRule` | Create a rule. |
-| `updateAutomationRuleInOrganization` | Update a rule within an organization. |
-| `findAutomationRuleInOrganization` | Retrieve a rule within an organization. |
-| `findAutomationRuleById` | Retrieve a rule by ID. |
-| `listAutomationRulesForOrganization` | List organization rules. |
-| `listActiveAutomationRulesByTrigger` | Find active rules matching a trigger. |
-| `insertAutomationExecutionIfAbsent` | Insert an execution without duplicating its idempotency key. |
-| `claimAutomationExecution` | Transition `PENDING` to `RUNNING` and increment the attempt count. |
-| `saveAutomationExecutionProgress` | Persist execution progress. |
-| `markAutomationExecutionSucceeded` | Mark execution as successful. |
-| `markAutomationExecutionPending` | Return an execution to the pending state. |
-| `markAutomationExecutionFailed` | Mark an execution as failed. |
-| `listAutomationExecutionsForRule` | Retrieve execution history. |
-| `releaseStaleRunningExecutions` | Recover stale executions or mark them failed. |
-| `listDueFollowUpsForAutomation` | Retrieve due follow-ups for scheduler processing. |
+| Function                             | Responsibility                                                     |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| `createAutomationRule`               | Create a rule.                                                     |
+| `updateAutomationRuleInOrganization` | Update a rule within an organization.                              |
+| `findAutomationRuleInOrganization`   | Retrieve a rule within an organization.                            |
+| `findAutomationRuleById`             | Retrieve a rule by ID.                                             |
+| `listAutomationRulesForOrganization` | List organization rules.                                           |
+| `listActiveAutomationRulesByTrigger` | Find active rules matching a trigger.                              |
+| `insertAutomationExecutionIfAbsent`  | Insert an execution without duplicating its idempotency key.       |
+| `claimAutomationExecution`           | Transition `PENDING` to `RUNNING` and increment the attempt count. |
+| `saveAutomationExecutionProgress`    | Persist execution progress.                                        |
+| `markAutomationExecutionSucceeded`   | Mark execution as successful.                                      |
+| `markAutomationExecutionPending`     | Return an execution to the pending state.                          |
+| `markAutomationExecutionFailed`      | Mark an execution as failed.                                       |
+| `listAutomationExecutionsForRule`    | Retrieve execution history.                                        |
+| `releaseStaleRunningExecutions`      | Recover stale executions or mark them failed.                      |
+| `listDueFollowUpsForAutomation`      | Retrieve due follow-ups for scheduler processing.                  |
 
 Queries are exported through `apps/api/src/db/queries/index.ts`.
 
@@ -336,12 +336,12 @@ MAX_AUTOMATION_ATTEMPTS = 5;
 
 ### 6.2 Permitted trigger/action combinations
 
-| Trigger | Permitted actions |
-| --- | --- |
-| `JOB_COMPLETED` | `CREATE_INVOICE`, `SEND_NOTIFICATION`, `SCHEDULE_FOLLOW_UP` |
-| `INVOICE_SENT` | `SEND_NOTIFICATION`, `SCHEDULE_FOLLOW_UP`, `SEND_PAYMENT_REMINDER` |
-| `PAYMENT_RECEIVED` | `SEND_NOTIFICATION`, `SCHEDULE_FOLLOW_UP` |
-| `FOLLOW_UP_DUE` | `SEND_NOTIFICATION`, `SEND_PAYMENT_REMINDER` |
+| Trigger            | Permitted actions                                                  |
+| ------------------ | ------------------------------------------------------------------ |
+| `JOB_COMPLETED`    | `CREATE_INVOICE`, `SEND_NOTIFICATION`, `SCHEDULE_FOLLOW_UP`        |
+| `INVOICE_SENT`     | `SEND_NOTIFICATION`, `SCHEDULE_FOLLOW_UP`, `SEND_PAYMENT_REMINDER` |
+| `PAYMENT_RECEIVED` | `SEND_NOTIFICATION`, `SCHEDULE_FOLLOW_UP`                          |
+| `FOLLOW_UP_DUE`    | `SEND_NOTIFICATION`, `SEND_PAYMENT_REMINDER`                       |
 
 ### 6.3 Context — `automation.context.ts`
 
@@ -366,15 +366,15 @@ Files:
 - `x-organization-id` request header.
 - Roles: `OWNER`, `ADMIN`, `DISPATCHER`.
 
-| Method | Endpoint | Operation |
-| --- | --- | --- |
-| `POST` | `/automation/rules` | Create a rule. |
-| `GET` | `/automation/rules` | List rules. |
-| `GET` | `/automation/rules/:id` | Retrieve a rule. |
-| `PATCH` | `/automation/rules/:id` | Update a rule. |
-| `POST` | `/automation/rules/:id/activate` | Activate a rule. |
-| `POST` | `/automation/rules/:id/deactivate` | Deactivate a rule. |
-| `GET` | `/automation/rules/:id/executions` | List rule executions. |
+| Method  | Endpoint                           | Operation             |
+| ------- | ---------------------------------- | --------------------- |
+| `POST`  | `/automation/rules`                | Create a rule.        |
+| `GET`   | `/automation/rules`                | List rules.           |
+| `GET`   | `/automation/rules/:id`            | Retrieve a rule.      |
+| `PATCH` | `/automation/rules/:id`            | Update a rule.        |
+| `POST`  | `/automation/rules/:id/activate`   | Activate a rule.      |
+| `POST`  | `/automation/rules/:id/deactivate` | Deactivate a rule.    |
+| `GET`   | `/automation/rules/:id/executions` | List rule executions. |
 
 The service operations include `create`, `list`, `getById`, `update`, `setActive`, and `listExecutions`.
 
@@ -384,12 +384,12 @@ The service operations include `create`, `list`, `getById`, `update`, `setActive
 
 Location: `apps/api/src/automation/dto/`
 
-| File | Purpose |
-| --- | --- |
+| File                            | Purpose                                                                    |
+| ------------------------------- | -------------------------------------------------------------------------- |
 | `create-automation-rule.dto.ts` | Request validation and custom `AutomationRuleConfigConstraint` validation. |
-| `update-automation-rule.dto.ts` | Partial rule updates. |
-| `list-automation-query.dto.ts` | Query parameters for rule and execution listings. |
-| `automation-response.dto.ts` | Swagger response schemas. |
+| `update-automation-rule.dto.ts` | Partial rule updates.                                                      |
+| `list-automation-query.dto.ts`  | Query parameters for rule and execution listings.                          |
+| `automation-response.dto.ts`    | Swagger response schemas.                                                  |
 
 ### 6.6 Ingress — `automation-ingress.service.ts`
 
@@ -439,7 +439,7 @@ Verify whether `recoverStale()` also re-enqueues eligible `PENDING` executions o
 Entry point:
 
 ```ts
-run(executionId)
+run(executionId);
 ```
 
 Execution lifecycle:
@@ -453,12 +453,12 @@ Execution lifecycle:
 
 #### Action implementations
 
-| Action | Implementation |
-| --- | --- |
-| `CREATE_INVOICE` | Calls `InvoicesService.create` as `rule.createdBy`, creating a draft invoice. On conflict, uses the existing active invoice ID. |
-| `SCHEDULE_FOLLOW_UP` | Calls `FollowUpsService.create` as `rule.createdBy`. |
-| `SEND_NOTIFICATION` | Calls `CustomerNotificationsService.notifyFromEventOrThrow`. |
-| `SEND_PAYMENT_REMINDER` | Calls `CustomerNotificationsService.notifyFromEventOrThrow`. |
+| Action                  | Implementation                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `CREATE_INVOICE`        | Calls `InvoicesService.create` as `rule.createdBy`, creating a draft invoice. On conflict, uses the existing active invoice ID. |
+| `SCHEDULE_FOLLOW_UP`    | Calls `FollowUpsService.create` as `rule.createdBy`.                                                                            |
+| `SEND_NOTIFICATION`     | Calls `CustomerNotificationsService.notifyFromEventOrThrow`.                                                                    |
+| `SEND_PAYMENT_REMINDER` | Calls `CustomerNotificationsService.notifyFromEventOrThrow`.                                                                    |
 
 Notification actions use this idempotency key format:
 
@@ -486,28 +486,28 @@ Idempotency prevents duplicate execution records for the same rule and event, pr
 
 The following existing files are described as modified to integrate the Automation Engine.
 
-| File | Change |
-| --- | --- |
-| `app.module.ts` | Registers `AutomationModule`. |
-| `jobs.module.ts` | Integrates the automation core module. |
-| `jobs.service.ts` | Calls `automationIngress.accept` after the `JOB_COMPLETED` notification. |
-| `invoices.module.ts` | Integrates the automation core module. |
-| `invoices.service.ts` | Calls `automationIngress.accept` after the `INVOICE_SENT` notification. |
-| `payments.module.ts` | Integrates the automation core module. |
-| `payments.service.ts` | Calls `automationIngress.accept` after a successful payment notification. |
-| `notifications.module.ts` | Exports `FollowUpsService`. |
-| `customer-notification.ts` | Adds `PAYMENT_REMINDER` and `FOLLOW_UP_DUE` notification event types. |
-| `notification-content.ts` | Adds templates for the new notification event types. |
-| `list-notifications-query.dto.ts` | Allows the new event types in notification filters. |
-| `db/schema/index.ts` | Exports the automation schema. |
+| File                              | Change                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------- |
+| `app.module.ts`                   | Registers `AutomationModule`.                                             |
+| `jobs.module.ts`                  | Integrates the automation core module.                                    |
+| `jobs.service.ts`                 | Calls `automationIngress.accept` after the `JOB_COMPLETED` notification.  |
+| `invoices.module.ts`              | Integrates the automation core module.                                    |
+| `invoices.service.ts`             | Calls `automationIngress.accept` after the `INVOICE_SENT` notification.   |
+| `payments.module.ts`              | Integrates the automation core module.                                    |
+| `payments.service.ts`             | Calls `automationIngress.accept` after a successful payment notification. |
+| `notifications.module.ts`         | Exports `FollowUpsService`.                                               |
+| `customer-notification.ts`        | Adds `PAYMENT_REMINDER` and `FOLLOW_UP_DUE` notification event types.     |
+| `notification-content.ts`         | Adds templates for the new notification event types.                      |
+| `list-notifications-query.dto.ts` | Allows the new event types in notification filters.                       |
+| `db/schema/index.ts`              | Exports the automation schema.                                            |
 
 ### Payment event naming
 
 The automation trigger and notification event intentionally use different names:
 
-| Purpose | Event |
-| --- | --- |
-| Automation trigger | `PAYMENT_RECEIVED` |
+| Purpose            | Event               |
+| ------------------ | ------------------- |
+| Automation trigger | `PAYMENT_RECEIVED`  |
 | Notification event | `PAYMENT_CONFIRMED` |
 
 Preserve this distinction when modifying integrations.
@@ -561,14 +561,14 @@ docs/specs/0001-automation-engine/
 
 ## 9. Known Limitations and Risks
 
-| # | Limitation | Impact |
-| --- | --- | --- |
-| 1 | In-process queue is not durable. | Queued `PENDING` executions may not be re-enqueued after a process crash. Stale `RUNNING` executions may be recovered, but that does not recover every lost queue item. |
-| 2 | Follow-up scanning runs every minute. | Already-processed due follow-ups may be scanned repeatedly. Idempotency prevents duplicate execution records, but database work continues. |
-| 3 | Actions execute as `rule.createdBy`. | If the creator is removed, demoted, or loses required permissions, executions may fail with authorization errors. |
-| 4 | Online payments remain `PENDING`. | No `PAYMENT_RECEIVED` event is generated until the payment reaches a `SUCCEEDED` path. |
-| 5 | The queue is not multi-process safe. | The implementation shares the limitations of the existing in-process notification queue. |
-| 6 | Invoice creation produces drafts only. | An `INVOICE_SENT` rule requires the invoice to be sent separately through the existing API or workflow. |
+| #   | Limitation                             | Impact                                                                                                                                                                  |
+| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | In-process queue is not durable.       | Queued `PENDING` executions may not be re-enqueued after a process crash. Stale `RUNNING` executions may be recovered, but that does not recover every lost queue item. |
+| 2   | Follow-up scanning runs every minute.  | Already-processed due follow-ups may be scanned repeatedly. Idempotency prevents duplicate execution records, but database work continues.                              |
+| 3   | Actions execute as `rule.createdBy`.   | If the creator is removed, demoted, or loses required permissions, executions may fail with authorization errors.                                                       |
+| 4   | Online payments remain `PENDING`.      | No `PAYMENT_RECEIVED` event is generated until the payment reaches a `SUCCEEDED` path.                                                                                  |
+| 5   | The queue is not multi-process safe.   | The implementation shares the limitations of the existing in-process notification queue.                                                                                |
+| 6   | Invoice creation produces drafts only. | An `INVOICE_SENT` rule requires the invoice to be sent separately through the existing API or workflow.                                                                 |
 
 ### Recommended follow-up improvements
 

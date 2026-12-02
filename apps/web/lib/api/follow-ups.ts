@@ -28,10 +28,9 @@ export function listFollowUps(
   organizationId: string,
   query?: ListFollowUpsQuery,
 ): Promise<FollowUpListResponse> {
-  return api.get<FollowUpListResponse>(
-    `/follow-ups${toQueryString(query)}`,
-    { headers: organizationHeaders(organizationId) },
-  );
+  return api.get<FollowUpListResponse>(`/follow-ups${toQueryString(query)}`, {
+    headers: organizationHeaders(organizationId),
+  });
 }
 
 export function getFollowUp(

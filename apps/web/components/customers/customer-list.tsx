@@ -44,8 +44,7 @@ export function CustomerList() {
   const searchParams = useSearchParams();
 
   const status = (searchParams.get("status") ?? ALL) as
-    | CustomerStatus
-    | typeof ALL;
+    CustomerStatus | typeof ALL;
   const search = searchParams.get("q") ?? "";
   const pageParam = Number(searchParams.get("page") ?? "1");
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
@@ -299,9 +298,7 @@ export function CustomerList() {
                 variant="outline"
                 size="sm"
                 disabled={safePage <= 1}
-                onClick={() =>
-                  updateParams({ page: String(safePage - 1) })
-                }
+                onClick={() => updateParams({ page: String(safePage - 1) })}
               >
                 Previous
               </Button>
@@ -313,9 +310,7 @@ export function CustomerList() {
                 variant="outline"
                 size="sm"
                 disabled={safePage >= totalPages}
-                onClick={() =>
-                  updateParams({ page: String(safePage + 1) })
-                }
+                onClick={() => updateParams({ page: String(safePage + 1) })}
               >
                 Next
               </Button>

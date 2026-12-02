@@ -23,10 +23,7 @@ export function AnalyticsKpi({
 }: AnalyticsKpiProps) {
   return (
     <div
-      className={cn(
-        "rounded-2xl border border-border bg-card p-5",
-        className,
-      )}
+      className={cn("rounded-2xl border border-border bg-card p-5", className)}
     >
       <p className="text-sm font-medium text-muted-foreground">{label}</p>
       {isLoading ? (

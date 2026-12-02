@@ -55,8 +55,7 @@ export class UpdateServiceRequestDto {
 
   @IsOptional()
   @IsIn(SERVICE_REQUEST_STATUSES, {
-    message:
-      'Status must be NEW, IN_REVIEW, ACCEPTED, REJECTED, or CANCELLED',
+    message: 'Status must be NEW, IN_REVIEW, ACCEPTED, REJECTED, or CANCELLED',
   })
   status?: (typeof SERVICE_REQUEST_STATUSES)[number];
 

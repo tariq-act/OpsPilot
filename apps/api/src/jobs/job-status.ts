@@ -25,7 +25,10 @@ export const EXECUTION_PROGRESS_STATUSES = [
 export type ExecutionProgressStatus =
   (typeof EXECUTION_PROGRESS_STATUSES)[number];
 
-export function canTransitionJobStatus(from: JobStatus, to: JobStatus): boolean {
+export function canTransitionJobStatus(
+  from: JobStatus,
+  to: JobStatus,
+): boolean {
   if (from === to) return true;
   return ALLOWED_TRANSITIONS[from].includes(to);
 }

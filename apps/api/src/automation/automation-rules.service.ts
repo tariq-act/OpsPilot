@@ -143,11 +143,7 @@ export class AutomationRulesService {
     return { rules: rows.map(toRuleDto) };
   }
 
-  async getById(
-    actorUserId: string,
-    organizationId: string,
-    ruleId: string,
-  ) {
+  async getById(actorUserId: string, organizationId: string, ruleId: string) {
     await this.requireManager(organizationId, actorUserId);
     const row = await this.requireRule(organizationId, ruleId);
     return { rule: toRuleDto(row) };

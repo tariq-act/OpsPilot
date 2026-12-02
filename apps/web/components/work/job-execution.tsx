@@ -21,11 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  formatCustomerAddress,
-  formatDateTime,
-  shortId,
-} from "@/lib/format";
+import { formatCustomerAddress, formatDateTime, shortId } from "@/lib/format";
 import {
   getNextExecutionProgressStatus,
   getPrimaryExecutionActionLabel,
@@ -51,10 +47,7 @@ export function JobExecution({ id }: { id: string }) {
   const executionQuery = useJobExecutionQuery(organizationId, id);
   const job = executionQuery.job;
 
-  const customerQuery = useCustomerQuery(
-    organizationId,
-    job?.customerId ?? "",
-  );
+  const customerQuery = useCustomerQuery(organizationId, job?.customerId ?? "");
   const requestQuery = useServiceRequestQuery(
     organizationId,
     job?.requestId ?? "",
@@ -81,12 +74,8 @@ export function JobExecution({ id }: { id: string }) {
   }, [membersQuery.members]);
 
   const pending = progressMutation.isPending || completeMutation.isPending;
-  const nextProgress = job
-    ? getNextExecutionProgressStatus(job.status)
-    : null;
-  const primaryLabel = job
-    ? getPrimaryExecutionActionLabel(job.status)
-    : null;
+  const nextProgress = job ? getNextExecutionProgressStatus(job.status) : null;
+  const primaryLabel = job ? getPrimaryExecutionActionLabel(job.status) : null;
   const canExecute =
     job != null &&
     job.status !== "COMPLETED" &&
@@ -125,9 +114,7 @@ export function JobExecution({ id }: { id: string }) {
         },
       });
       setProgressConfirmOpen(false);
-      setActionSuccess(
-        `Status updated to ${JOB_STATUS_LABEL[nextProgress]}.`,
-      );
+      setActionSuccess(`Status updated to ${JOB_STATUS_LABEL[nextProgress]}.`);
     } catch (error) {
       setActionError(
         toUserErrorMessage(error, "Unable to update job progress."),
@@ -223,10 +210,7 @@ export function JobExecution({ id }: { id: string }) {
           <LuArrowLeft aria-hidden="true" />
           Back to my work
         </Link>
-        <PageHeader
-          title={job.title}
-          description={`Job ${shortId(job.id)}`}
-        />
+        <PageHeader title={job.title} description={`Job ${shortId(job.id)}`} />
       </div>
 
       {actionError ? (

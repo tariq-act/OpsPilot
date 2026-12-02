@@ -198,10 +198,7 @@ function SearchBody({
           through results, Enter to open, Esc to close.
         </p>
       </div>
-      <div
-        ref={resultsRef}
-        className="max-h-[55dvh] min-h-24 overflow-y-auto"
-      >
+      <div ref={resultsRef} className="max-h-[55dvh] min-h-24 overflow-y-auto">
         <p
           role="status"
           className={

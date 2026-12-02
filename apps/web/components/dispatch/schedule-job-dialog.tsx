@@ -141,9 +141,7 @@ function ScheduleJobDialogBody({
   const [endMode, setEndMode] = useState<EndMode>("time");
   const [endTime, setEndTime] = useState("10:00");
   const [durationMinutes, setDurationMinutes] = useState(
-    seedJob?.estimatedDuration
-      ? String(seedJob.estimatedDuration)
-      : "60",
+    seedJob?.estimatedDuration ? String(seedJob.estimatedDuration) : "60",
   );
   const [location, setLocation] = useState(seedJob?.location ?? "");
   const [allowOverlap, setAllowOverlap] = useState(false);

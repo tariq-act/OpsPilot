@@ -31,10 +31,7 @@ import {
   isPayableInvoiceStatus,
 } from '../invoices/invoice-balance.js';
 import { canTransitionInvoiceStatus } from '../invoices/invoice-status.js';
-import {
-  centsToMoneyString,
-  parseMoneyToCents,
-} from '../invoices/money.js';
+import { centsToMoneyString, parseMoneyToCents } from '../invoices/money.js';
 import { CustomerNotificationsService } from '../notifications/customer-notifications.service.js';
 import { AutomationIngressService } from '../automation/automation-ingress.service.js';
 import { AuditAction, AuditEntityType } from '../audit/audit.actions.js';
@@ -313,10 +310,7 @@ export class PaymentsService {
       ) {
         throw error;
       }
-      if (
-        error instanceof Error &&
-        /unique|duplicate/i.test(error.message)
-      ) {
+      if (error instanceof Error && /unique|duplicate/i.test(error.message)) {
         if (transactionId) {
           const raced = await findPaymentByTransactionId(
             organizationId,
@@ -380,11 +374,7 @@ export class PaymentsService {
     return { payment: toPaymentDto(row) };
   }
 
-  async refund(
-    actorUserId: string,
-    organizationId: string,
-    paymentId: string,
-  ) {
+  async refund(actorUserId: string, organizationId: string, paymentId: string) {
     await this.requirePaymentRefunder(organizationId, actorUserId);
 
     const existing = await findPaymentInOrganization(organizationId, paymentId);
@@ -570,8 +560,7 @@ export class PaymentsService {
     if (!isPaymentManagerRole(membership.role)) {
       throw new ForbiddenException({
         statusCode: 403,
-        message:
-          'Only owners, admins, and dispatchers can manage payments',
+        message: 'Only owners, admins, and dispatchers can manage payments',
         error: 'Forbidden',
       });
     }
