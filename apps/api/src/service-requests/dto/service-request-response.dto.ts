@@ -15,7 +15,8 @@ export class ServiceRequestDto {
   source!: ServiceRequestSource;
   preferredDate!: Date | null;
   preferredTime!: string | null;
-  createdBy!: string;
+  serviceAddress!: string | null;
+  createdBy!: string | null;
   createdAt!: Date;
   updatedAt!: Date;
 }

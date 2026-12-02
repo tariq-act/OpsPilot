@@ -272,12 +272,20 @@ export function ServiceRequestDetail({ id }: { id: string }) {
             </Field>
             <Field label="Preferred schedule">
               {[
-                formatDate(request.preferredDate, timeZone),
+                formatDate(
+                  request.preferredDate,
+                  request.serviceAddress ? "UTC" : timeZone,
+                ),
                 request.preferredTime,
               ]
                 .filter((part) => part && part !== "—")
                 .join(" · ") || "—"}
             </Field>
+            {request.serviceAddress && (
+              <Field label="Requested service address">
+                {request.serviceAddress}
+              </Field>
+            )}
             <Field label="Created">
               {formatDateTime(request.createdAt, timeZone)}
             </Field>

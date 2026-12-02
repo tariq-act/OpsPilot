@@ -56,6 +56,7 @@ function toServiceRequestDto(row: ServiceRequest) {
     source: row.source,
     preferredDate: row.preferredDate,
     preferredTime: row.preferredTime,
+    serviceAddress: row.serviceAddress,
     createdBy: row.createdBy,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -353,9 +354,7 @@ export class ServiceRequestsService {
       });
     }
 
-    if (
-      !canTransitionServiceRequestStatus(existing.status, 'CANCELLED')
-    ) {
+    if (!canTransitionServiceRequestStatus(existing.status, 'CANCELLED')) {
       throw new ConflictException({
         statusCode: 409,
         message: `Cannot cancel a service request in status ${existing.status}`,

@@ -9,6 +9,7 @@ import { AppService } from './app.service.js';
 import { HealthModule } from './health/health.module.js';
 import { auth } from './lib/auth.js';
 import { CustomersModule } from './customers/customers.module.js';
+import { CustomerPortalModule } from './customer-portal/customer-portal.module.js';
 import { InvoicesModule } from './invoices/invoices.module.js';
 import { OrganizationsModule } from './organizations/organizations.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
@@ -28,6 +29,7 @@ import { TechniciansModule } from './technicians/technicians.module.js';
     StorageModule,
     OrganizationsModule,
     CustomersModule,
+    CustomerPortalModule,
     ServiceRequestsModule,
     SearchModule,
     JobsModule,

@@ -1,6 +1,7 @@
 import { index, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 import { user } from './auth.js';
 import { customer } from './customer.js';
+import { customerPortalAccess } from './customer-portal.js';
 import { organization } from './organization.js';
 
 /**
@@ -44,14 +45,21 @@ export const serviceRequest = pgTable.withRLS(
       .references(() => customer.id, { onDelete: 'cascade' }),
     title: text('title').notNull(),
     description: text('description'),
-    priority: serviceRequestPriorityEnum('priority').default('MEDIUM').notNull(),
+    priority: serviceRequestPriorityEnum('priority')
+      .default('MEDIUM')
+      .notNull(),
     status: serviceRequestStatusEnum('status').default('NEW').notNull(),
     source: serviceRequestSourceEnum('source').default('OTHER').notNull(),
     preferredDate: timestamp('preferred_date'),
     preferredTime: text('preferred_time'),
-    createdBy: text('created_by')
-      .notNull()
-      .references(() => user.id, { onDelete: 'cascade' }),
+    serviceAddress: text('service_address'),
+    portalAccessId: text('portal_access_id').references(
+      () => customerPortalAccess.id,
+      { onDelete: 'set null' },
+    ),
+    createdBy: text('created_by').references(() => user.id, {
+      onDelete: 'cascade',
+    }),
     createdAt: timestamp('created_at').defaultNow().notNull(),
     updatedAt: timestamp('updated_at')
       .defaultNow()
