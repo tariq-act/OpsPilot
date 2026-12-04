@@ -7,11 +7,13 @@ description: OpsPilot frontend design system and UI patterns. Load for web, desi
 
 ## Design system source
 
-- Tokens + theme: `apps/web/app/globals.css`
-- Primitives: `apps/web/components/ui/*`
+- Art direction + tokens: `design.md` (root) — **source of truth for visual direction**
+- Token implementation: `apps/web/app/globals.css`
+- HTML sticker sheets: `components/*.html` (badge, button, card, input-field, table)
+- Product primitives: `apps/web/components/ui/*`
 - Showcase: `/design-system` (`app/design-system/page.tsx`)
 - shadcn config: `apps/web/components.json` (`style: base-luma`, CSS variables, baseColor `neutral`)
-- No Figma file URLs in the repository; reuse implemented patterns, not a new visual system
+- Build all UI to `design.md`; never invent a parallel visual system
 
 ## Stack conventions
 
@@ -20,36 +22,40 @@ description: OpsPilot frontend design system and UI patterns. Load for web, desi
 - `cn` helper from `cn` package (`lib/utils.ts`)
 - CVA for button variants
 - Icons: `lucide-react` (shadcn) and `react-icons/lu` (feature UI)
-- Font: **Inter** (`next/font/google`) → `--font-sans`
+- Fonts: **Inter** (`--font-sans`) + **JetBrains Mono** (`--font-mono`) for IDs, invoices, timestamps, money
 
 ## Design tokens
 
-Use CSS variables / Tailwind theme mappings already defined:
+Use CSS variables / Tailwind theme mappings already defined in `globals.css` (from `design.md`):
 
-- Core: `background`, `foreground`, `primary`, `muted`, `card`, `border`, `destructive`, `success`, `warning`, `info`
+- Core: `background`, `foreground`, `primary` (`#3525CD` light), `muted`, `card`, `border`, `destructive`, `success`, `warning`, `info`
+- Containers: `primary-container`, `success-container`, `warning-container`, `info-container`, `error-container` (+ `on-*`)
 - Surfaces: `background-subtle`, `surface`, `surface-hover`, `foreground-secondary`
 - Sidebar: `--sidebar-*`
 - Job/invoice status colors: `status-new`, `status-scheduled`, `status-assigned`, `status-en-route`, `status-in-progress`, `status-completed`, `status-cancelled`, `status-paid`, `status-overdue`, etc.
-- Radius scale derived from `--radius`
+- Radius: `sm` 4px, `md`/`DEFAULT` 8px (buttons/inputs), `lg` 12px (cards/modals), `xl` 16px, `full` pills/avatars
+- Motion: state-change `100ms ease-out`; surface-enter `200ms`; surface-exit `150ms`
 
-Prefer existing status tokens over inventing new badge colors.
+Prefer existing status tokens over inventing new badge colors. Status colors are never decorative.
 
 ## Layout & navigation
 
 - Auth: split marketing + form (`lg` breakpoint); marketing column hidden on small screens
-- Dashboard: `OrgProvider` → `OrgGuard` → fixed `w-64` sidebar + `main` with `p-6`
+- Dashboard: `OrgProvider` → `OrgGuard` → fixed `w-60` (240px) sidebar + sticky top bar + main with page margin 24px / `max-w-[1440px]`
 - Page chrome: `PageHeader`, `OrgBreadcrumb`
 - Sidebar: org switcher, role-filtered nav, sign out
 - **Gap:** sidebar is not a mobile drawer yet; do not invent a second nav system—extend the existing sidebar when fixing responsive behavior
+- Technician field: single-column + fixed bottom nav; touch targets ≥ 44px
 
 ## Component conventions
 
-- Prefer `components/ui/*` primitives before adding new ones
+- Prefer `components/ui/*` primitives before adding new ones; read matching `@components/*.html` sticker when styling
 - Feature UI lives in `components/<domain>/`
-- Cards for interactive/content grouping in lists and dashboards (existing pattern)
+- Cards: hairline border, no heavy shadow; `rounded-lg` (12px) for panels; interactive cards for list/detail grouping
 - Dialogs for create/edit and confirmations; list `?create=1` opens create dialog; `/new` routes redirect to that pattern
-- Tables: shadcn `Table` in list views with filter controls above
+- Tables: shadcn `Table` in list views with filter controls above; mono + `tabular-nums` for IDs and money
 - Selects: use Select over nested dialogs where the codebase already does (technician flows)
+- Primary indigo only for primary actions and focused selection
 
 ## Forms
 
@@ -57,6 +63,13 @@ Prefer existing status tokens over inventing new badge colors.
 - Manual validation helpers in feature files
 - Shared primitives: `Input`, `Label`, `Textarea`, `Checkbox`, `Select`, `DatePicker` (Calendar + Popover + date-fns)
 - Show submission progress and server errors via `toUserErrorMessage` / existing error UI
+
+## Voice & content
+
+- Direct, operational, calm; sentence case for titles/labels
+- Actions: verb-object (`Create Job`, `Send Invoice`, `Assign Technician`)
+- Domain nouns: Request, Job, Technician, Customer, Invoice, Payment, Dispatch
+- Dates: `Dec 2, 2026` or `Today, 2:30 PM`
 
 ## Data & states
 
@@ -85,7 +98,8 @@ When adding invoices/team/analytics/settings: mirror list/detail/dialog + query-
 
 ## Do not
 
-- Redesign tokens or switch to a new component library
+- Invent tokens or a second design language—extend `design.md` + `globals.css`
 - Import unused `@repo/ui` starter unless deliberately revived
 - Add react-hook-form/zod unless a broader form-standardization decision is made
 - Create a different CRUD UX per module
+- Use decorative gradients, oversized cards, or status colors for non-status chrome

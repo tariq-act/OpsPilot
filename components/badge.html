@@ -1,0 +1,64 @@
+<!-- OpsPilot Design System — Badge sticker sheet. Tokens from design.md -->
+<style>
+  .op-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }
+  .op-badge-numeric {
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 9999px;
+    background: #e0e7ff;
+    color: #1e1b4b;
+  }
+  .op-badge-numeric[data-tone="success"] {
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .op-badge-numeric[data-tone="warning"] {
+    background: #fef3c7;
+    color: #78350f;
+  }
+  .op-badge-numeric[data-tone="error"] {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+  .op-badge-dot {
+    color: #475569;
+  }
+  .op-badge-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #3525cd;
+  }
+  .op-badge-dot[data-tone="success"]::before {
+    background: #15803d;
+  }
+  .op-badge-dot[data-tone="warning"]::before {
+    background: #b45309;
+  }
+  .op-badge-dot[data-tone="error"]::before {
+    background: #ba1a1a;
+  }
+</style>
+
+<!-- COMPONENT: badge-numeric -->
+<span class="op-badge op-badge-numeric">3 open</span>
+<span class="op-badge op-badge-numeric" data-tone="success">Paid</span>
+<span class="op-badge op-badge-numeric" data-tone="warning">En route</span>
+<span class="op-badge op-badge-numeric" data-tone="error">Overdue</span>
+
+<!-- COMPONENT: badge-dot -->
+<span class="op-badge op-badge-dot">Scheduled</span>
+<span class="op-badge op-badge-dot" data-tone="success">Completed</span>
+<span class="op-badge op-badge-dot" data-tone="warning">In progress</span>
+<span class="op-badge op-badge-dot" data-tone="error">Cancelled</span>
