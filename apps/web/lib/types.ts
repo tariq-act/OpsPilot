@@ -160,10 +160,7 @@ export type JobStatus =
 
 export type JobPriority = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
 
-export type JobAssignmentStatus =
-  | "ASSIGNED"
-  | "RELEASED"
-  | "CANCELLED";
+export type JobAssignmentStatus = "ASSIGNED" | "RELEASED" | "CANCELLED";
 
 export interface Job {
   id: string;
@@ -374,7 +371,8 @@ export interface ServiceRequest {
   source: ServiceRequestSource;
   preferredDate: string | null;
   preferredTime: string | null;
-  createdBy: string;
+  serviceAddress: string | null;
+  createdBy: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -507,12 +505,7 @@ export interface UpdateTechnicianInput {
 }
 
 export type InvoiceStatus =
-  | "DRAFT"
-  | "SENT"
-  | "PARTIALLY_PAID"
-  | "PAID"
-  | "OVERDUE"
-  | "VOID";
+  "DRAFT" | "SENT" | "PARTIALLY_PAID" | "PAID" | "OVERDUE" | "VOID";
 
 export type InvoiceItemType = "LABOR" | "PARTS" | "OTHER" | "FEE";
 
@@ -587,18 +580,9 @@ export interface UpdateInvoiceInput {
 }
 
 export type PaymentMethod =
-  | "CASH"
-  | "CARD"
-  | "BANK_TRANSFER"
-  | "UPI"
-  | "ONLINE"
-  | "OTHER";
+  "CASH" | "CARD" | "BANK_TRANSFER" | "UPI" | "ONLINE" | "OTHER";
 
-export type PaymentStatus =
-  | "PENDING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "REFUNDED";
+export type PaymentStatus = "PENDING" | "SUCCEEDED" | "FAILED" | "REFUNDED";
 
 export interface Payment {
   id: string;
@@ -679,11 +663,7 @@ export type NotificationEventType =
 
 export type NotificationChannel = "EMAIL" | "SMS" | "WHATSAPP";
 
-export type NotificationStatus =
-  | "PENDING"
-  | "PROCESSING"
-  | "SENT"
-  | "FAILED";
+export type NotificationStatus = "PENDING" | "PROCESSING" | "SENT" | "FAILED";
 
 export interface CustomerNotification {
   id: string;
@@ -724,10 +704,7 @@ export interface ListNotificationsQuery {
 export type FollowUpType = "FEEDBACK" | "MAINTENANCE_REMINDER";
 
 export type FollowUpStatus =
-  | "PENDING"
-  | "SCHEDULED"
-  | "COMPLETED"
-  | "CANCELLED";
+  "PENDING" | "SCHEDULED" | "COMPLETED" | "CANCELLED";
 
 export interface FollowUp {
   id: string;
@@ -906,10 +883,7 @@ export interface AnalyticsCustomersResponse {
 // ---------------------------------------------------------------------------
 
 export type AutomationTrigger =
-  | "JOB_COMPLETED"
-  | "INVOICE_SENT"
-  | "PAYMENT_RECEIVED"
-  | "FOLLOW_UP_DUE";
+  "JOB_COMPLETED" | "INVOICE_SENT" | "PAYMENT_RECEIVED" | "FOLLOW_UP_DUE";
 
 export type AutomationActionType =
   | "CREATE_INVOICE"
@@ -918,10 +892,7 @@ export type AutomationActionType =
   | "SEND_PAYMENT_REMINDER";
 
 export type AutomationExecutionStatus =
-  | "PENDING"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED";
+  "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED";
 
 export type AutomationConditionOperator = "eq" | "neq";
 

@@ -22,7 +22,9 @@ export type CreateServiceRequestInput = {
   source: ServiceRequestSource;
   preferredDate?: Date | null;
   preferredTime?: string | null;
-  createdBy: string;
+  createdBy: string | null;
+  serviceAddress?: string;
+  portalAccessId?: string;
 };
 
 export type UpdateServiceRequestInput = {
@@ -49,8 +51,9 @@ export type ListServiceRequestsFilter = {
 
 export async function createServiceRequest(
   input: CreateServiceRequestInput,
+  writer: Pick<typeof db, 'insert'> = db,
 ): Promise<ServiceRequest> {
-  const [row] = await db
+  const [row] = await writer
     .insert(serviceRequest)
     .values({
       id: input.id,
@@ -63,6 +66,8 @@ export async function createServiceRequest(
       source: input.source,
       preferredDate: input.preferredDate ?? null,
       preferredTime: input.preferredTime ?? null,
+      serviceAddress: input.serviceAddress ?? null,
+      portalAccessId: input.portalAccessId ?? null,
       createdBy: input.createdBy,
     })
     .returning();

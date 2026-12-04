@@ -101,11 +101,9 @@ export function ServiceRequestList() {
   const searchParams = useSearchParams();
 
   const status = (searchParams.get("status") ?? ALL) as
-    | ServiceRequestStatus
-    | typeof ALL;
+    ServiceRequestStatus | typeof ALL;
   const priority = (searchParams.get("priority") ?? ALL) as
-    | ServiceRequestPriority
-    | typeof ALL;
+    ServiceRequestPriority | typeof ALL;
   const fromDateParam = searchParams.get("fromDate") ?? "";
   const toDateParam = searchParams.get("toDate") ?? "";
   const search = searchParams.get("q") ?? "";
@@ -228,9 +226,7 @@ export function ServiceRequestList() {
           <Label htmlFor="sr-status">Status</Label>
           <Select
             value={status}
-            onValueChange={(value) =>
-              updateParams({ status: value ?? ALL })
-            }
+            onValueChange={(value) => updateParams({ status: value ?? ALL })}
           >
             <SelectTrigger id="sr-status" className="w-full">
               <SelectValue placeholder="All statuses" />
@@ -250,9 +246,7 @@ export function ServiceRequestList() {
           <Label htmlFor="sr-priority">Priority</Label>
           <Select
             value={priority}
-            onValueChange={(value) =>
-              updateParams({ priority: value ?? ALL })
-            }
+            onValueChange={(value) => updateParams({ priority: value ?? ALL })}
           >
             <SelectTrigger id="sr-priority" className="w-full">
               <SelectValue placeholder="All priorities" />
@@ -285,9 +279,7 @@ export function ServiceRequestList() {
           <DatePicker
             id="sr-to"
             value={toDate}
-            onChange={(date) =>
-              updateParams({ toDate: formatDateParam(date) })
-            }
+            onChange={(date) => updateParams({ toDate: formatDateParam(date) })}
             placeholder="To date"
           />
         </div>
@@ -407,7 +399,10 @@ export function ServiceRequestList() {
                     {formatDate(request.createdAt, timeZone)}
                   </TableCell>
                   <TableCell>
-                    {formatDate(request.preferredDate, timeZone)}
+                    {formatDate(
+                      request.preferredDate,
+                      request.serviceAddress ? "UTC" : timeZone,
+                    )}
                   </TableCell>
                 </TableRow>
               ))}

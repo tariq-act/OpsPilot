@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { LuArrowLeft } from "react-icons/lu";
 
 import { CustomerStatusBadge } from "@/components/customers/customer-badges";
+import { PortalAccess } from "@/components/customer-portal/portal-access";
 import { CustomerEditDialog } from "@/components/customers/customer-form";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { RelatedFollowUps } from "@/components/follow-ups/related-follow-ups";
@@ -196,6 +197,16 @@ export function CustomerDetail({ id }: { id: string }) {
         </p>
       ) : null}
 
+      {canViewAudit && (
+        <PortalAccess
+          key={`${organizationId}:${id}`}
+          organizationId={organizationId}
+          customerId={id}
+          active={customer.status === "ACTIVE"}
+          timeZone={timeZone}
+        />
+      )}
+
       <CustomerEditDialog
         open={editOpen}
         onOpenChange={setEditOpen}
@@ -233,9 +244,7 @@ export function CustomerDetail({ id }: { id: string }) {
               onClick={() => void confirmDeactivate()}
               disabled={deactivateMutation.isPending}
             >
-              {deactivateMutation.isPending
-                ? "Deactivating…"
-                : "Deactivate"}
+              {deactivateMutation.isPending ? "Deactivating…" : "Deactivate"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -373,8 +382,7 @@ export function CustomerDetail({ id }: { id: string }) {
             {!invoicesQuery.server.isLoading &&
             invoicesQuery.invoices.length > 0 ? (
               <p className="mt-1 text-xs text-muted-foreground">
-                Outstanding{" "}
-                {formatMoney(outstandingAmount, invoiceCurrency)}
+                Outstanding {formatMoney(outstandingAmount, invoiceCurrency)}
               </p>
             ) : null}
           </div>

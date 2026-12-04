@@ -51,6 +51,14 @@ async function getSession(request: NextRequest): Promise<boolean> {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/portal" || pathname.startsWith("/portal/")) {
+    const response = NextResponse.next();
+    response.headers.set("Cache-Control", "no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
+
   // Pass through static assets, Next.js internals, and the auth API proxy.
   if (
     pathname.startsWith("/_next") ||
