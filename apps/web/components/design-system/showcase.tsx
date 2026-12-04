@@ -80,7 +80,8 @@ export function DesignSystemShowcase() {
               Design system
             </h1>
             <p className="max-w-2xl text-sm text-muted-foreground">
-              Semantic tokens, shadcn components, and field-service statuses.
+              Light-first indigo OpsPilot tokens from design.md — surfaces,
+              statuses, and shadcn primitives.
             </p>
           </div>
           <Button

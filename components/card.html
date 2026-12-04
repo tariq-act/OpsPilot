@@ -1,0 +1,100 @@
+<!-- OpsPilot Design System — Card sticker sheet. Tokens from design.md -->
+<style>
+  .op-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: Inter, system-ui, sans-serif;
+    color: #0f172a;
+  }
+  .op-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: -0.15px;
+  }
+  .op-card-body {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #475569;
+  }
+  .op-card-meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    color: #475569;
+  }
+  .op-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .op-card-actions button {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .op-card-actions .primary {
+    background: #3525cd;
+    border-color: transparent;
+    color: #ffffff;
+  }
+  .op-card-interactive {
+    cursor: pointer;
+    transition: background-color 100ms ease-out, border-color 100ms ease-out;
+  }
+  .op-card-interactive:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .op-card-interactive:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #3525cd 30%, transparent);
+  }
+</style>
+
+<!-- COMPONENT: card-elevated -->
+<article class="op-card">
+  <div class="op-card-title">Today’s dispatch</div>
+  <p class="op-card-body">
+    12 jobs scheduled across 5 technicians. 2 still need assignment.
+  </p>
+  <div class="op-card-meta">Updated Today, 2:30 PM</div>
+</article>
+
+<!-- COMPONENT: card-action -->
+<article class="op-card">
+  <div class="op-card-title">Invoice ready</div>
+  <p class="op-card-body">INV-1042 for Acme HVAC is ready to send.</p>
+  <div class="op-card-actions">
+    <button type="button" class="primary">Send Invoice</button>
+    <button type="button">Preview</button>
+  </div>
+</article>
+
+<!-- COMPONENT: card-interactive -->
+<article class="op-card op-card-interactive" tabindex="0">
+  <div class="op-card-title">Acme HVAC</div>
+  <p class="op-card-body">3 open requests · Next visit Dec 5, 2026</p>
+  <div class="op-card-meta">CUS-218</div>
+</article>
+
+<!-- COMPONENT: card-interactive-2 -->
+<article class="op-card op-card-interactive" tabindex="0">
+  <div class="op-card-title">Boiler service</div>
+  <p class="op-card-body">Assigned to Jordan Lee · Priority standard</p>
+  <div class="op-card-meta">JOB-8841</div>
+</article>

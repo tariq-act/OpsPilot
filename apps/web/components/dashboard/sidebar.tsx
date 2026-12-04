@@ -143,7 +143,7 @@ export function DashboardSidebar({ role }: { role: MemberRole }) {
   }
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col border-r border-border bg-background-subtle">
+    <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground">
       {/* Brand */}
       <div className="flex h-16 items-center gap-2 border-b border-border px-4">
         <div className="flex min-w-0 items-center gap-1">

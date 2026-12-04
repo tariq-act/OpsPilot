@@ -7,6 +7,7 @@
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -85,185 +86,235 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   --color-background-subtle: var(--background-subtle);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+  --color-info-container: var(--info-container);
+  --color-on-info-container: var(--on-info-container);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 16px;
+  --radius-full: 9999px;
+  --animate-state-change: 100ms ease-out;
+  --animate-surface-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --animate-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --background-subtle: oklch(0.985 0.004 247);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: var(--color-indigo-600);
-  --primary-foreground: var(--color-white);
-  --primary-emphasis: var(--color-indigo-800);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: var(--color-white);
-  --destructive-emphasis: var(--color-red-800);
-  --success: var(--color-emerald-700);
-  --success-foreground: var(--color-white);
-  --success-emphasis: var(--color-emerald-800);
-  --warning: var(--color-amber-600);
-  --warning-foreground: var(--color-amber-950);
-  --warning-emphasis: var(--color-amber-900);
-  --info: var(--color-sky-700);
-  --info-foreground: var(--color-white);
-  --info-emphasis: var(--color-sky-800);
-  --foreground-secondary: var(--color-neutral-600);
-  --surface: var(--card);
-  --surface-hover: color-mix(in oklch, var(--foreground) 5%, var(--card));
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: var(--color-indigo-600);
+  /* OpsPilot Design System — light (design.md) */
+  --background: #f8fafc;
+  --background-subtle: #f1f5f9;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #3525cd;
+  --primary-foreground: #ffffff;
+  --primary-emphasis: #1e1b4b;
+  --primary-container: #e0e7ff;
+  --on-primary-container: #1e1b4b;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f1f5f9;
+  --accent-foreground: #1e293b;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --destructive-emphasis: #7f1d1d;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-emphasis: #14532d;
+  --success-container: #dcfce7;
+  --on-success-container: #14532d;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-emphasis: #78350f;
+  --warning-container: #fef3c7;
+  --on-warning-container: #78350f;
+  --info: #1d4ed8;
+  --info-foreground: #ffffff;
+  --info-emphasis: #1e3a8a;
+  --info-container: #dbeafe;
+  --on-info-container: #1e3a8a;
+  --error-container: #fee2e2;
+  --on-error-container: #7f1d1d;
+  --foreground-secondary: #475569;
+  --surface: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #3525cd;
   --chart-1: var(--primary);
   --chart-2: var(--success);
   --chart-3: var(--warning);
   --chart-4: var(--info);
   --chart-5: var(--destructive);
-  --status-new: color-mix(in oklch, var(--info) 14%, var(--background));
-  --status-new-foreground: var(--info-emphasis);
-  --status-new-border: color-mix(in oklch, var(--info) 32%, var(--border));
-  --status-scheduled: color-mix(
-    in oklch,
-    var(--primary) 14%,
-    var(--background)
-  );
-  --status-scheduled-foreground: var(--primary-emphasis);
-  --status-scheduled-border: color-mix(
-    in oklch,
-    var(--primary) 32%,
-    var(--border)
-  );
-  --status-assigned: color-mix(in oklch, var(--primary) 14%, var(--background));
-  --status-assigned-foreground: var(--primary-emphasis);
-  --status-assigned-border: color-mix(
-    in oklch,
-    var(--primary) 32%,
-    var(--border)
-  );
-  --status-en-route: color-mix(in oklch, var(--warning) 16%, var(--background));
-  --status-en-route-foreground: var(--warning-emphasis);
-  --status-en-route-border: color-mix(
-    in oklch,
-    var(--warning) 36%,
-    var(--border)
-  );
-  --status-in-progress: color-mix(
-    in oklch,
-    var(--warning) 16%,
-    var(--background)
-  );
-  --status-in-progress-foreground: var(--warning-emphasis);
+  --status-new: var(--info-container);
+  --status-new-foreground: var(--on-info-container);
+  --status-new-border: color-mix(in srgb, var(--info) 32%, var(--border));
+  --status-scheduled: var(--primary-container);
+  --status-scheduled-foreground: var(--on-primary-container);
+  --status-scheduled-border: color-mix(in srgb, var(--primary) 32%, var(--border));
+  --status-assigned: var(--primary-container);
+  --status-assigned-foreground: var(--on-primary-container);
+  --status-assigned-border: color-mix(in srgb, var(--primary) 32%, var(--border));
+  --status-en-route: var(--warning-container);
+  --status-en-route-foreground: var(--on-warning-container);
+  --status-en-route-border: color-mix(in srgb, var(--warning) 36%, var(--border));
+  --status-in-progress: var(--warning-container);
+  --status-in-progress-foreground: var(--on-warning-container);
   --status-in-progress-border: color-mix(
-    in oklch,
+    in srgb,
     var(--warning) 36%,
     var(--border)
   );
-  --status-completed: color-mix(
-    in oklch,
-    var(--success) 14%,
-    var(--background)
-  );
-  --status-completed-foreground: var(--success-emphasis);
-  --status-completed-border: color-mix(
-    in oklch,
-    var(--success) 32%,
-    var(--border)
-  );
+  --status-completed: var(--success-container);
+  --status-completed-foreground: var(--on-success-container);
+  --status-completed-border: color-mix(in srgb, var(--success) 32%, var(--border));
   --status-cancelled: var(--muted);
   --status-cancelled-foreground: var(--muted-foreground);
   --status-cancelled-border: var(--border);
-  --status-paid: color-mix(in oklch, var(--success) 14%, var(--background));
-  --status-paid-foreground: var(--success-emphasis);
-  --status-paid-border: color-mix(in oklch, var(--success) 32%, var(--border));
-  --status-overdue: color-mix(
-    in oklch,
-    var(--destructive) 12%,
-    var(--background)
-  );
-  --status-overdue-foreground: var(--destructive-emphasis);
+  --status-paid: var(--success-container);
+  --status-paid-foreground: var(--on-success-container);
+  --status-paid-border: color-mix(in srgb, var(--success) 32%, var(--border));
+  --status-overdue: var(--error-container);
+  --status-overdue-foreground: var(--on-error-container);
   --status-overdue-border: color-mix(
-    in oklch,
+    in srgb,
     var(--destructive) 32%,
     var(--border)
   );
-  --status-available: color-mix(
-    in oklch,
-    var(--success) 14%,
-    var(--background)
-  );
-  --status-available-foreground: var(--success-emphasis);
-  --status-available-border: color-mix(
-    in oklch,
-    var(--success) 32%,
-    var(--border)
-  );
-  --status-working: color-mix(in oklch, var(--warning) 16%, var(--background));
-  --status-working-foreground: var(--warning-emphasis);
-  --status-working-border: color-mix(
-    in oklch,
-    var(--warning) 36%,
-    var(--border)
-  );
+  --status-available: var(--success-container);
+  --status-available-foreground: var(--on-success-container);
+  --status-available-border: color-mix(in srgb, var(--success) 32%, var(--border));
+  --status-working: var(--warning-container);
+  --status-working-foreground: var(--on-warning-container);
+  --status-working-border: color-mix(in srgb, var(--warning) 36%, var(--border));
   --status-offline: var(--muted);
   --status-offline-foreground: var(--muted-foreground);
   --status-offline-border: var(--border);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --radius: 8px;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #1e293b;
+  --sidebar-border: #e2e8f0;
   --sidebar-ring: var(--ring);
+  --shadow-ambient: 0 8px 24px color-mix(in srgb, #0f172a 12%, transparent);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --background-subtle: oklch(0.18 0.01 264);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary-emphasis: var(--color-indigo-300);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: var(--color-red-950);
-  --destructive-emphasis: var(--color-red-300);
-  --success-emphasis: var(--color-emerald-300);
-  --warning-emphasis: var(--color-amber-300);
-  --info-emphasis: var(--color-sky-300);
-  --foreground-secondary: var(--color-neutral-300);
-  --ring: var(--color-indigo-400);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
+  /* OpsPilot Design System — dark (design.md) */
+  --background: #0b0f19;
+  --background-subtle: #131c2e;
+  --foreground: #f1f5f9;
+  --card: #0f172a;
+  --card-foreground: #f1f5f9;
+  --popover: #0f172a;
+  --popover-foreground: #f1f5f9;
+  --primary: #c3c0ff;
+  --primary-foreground: #1d00a5;
+  --primary-emphasis: #e0e7ff;
+  --primary-container: #312e81;
+  --on-primary-container: #e0e7ff;
+  --secondary: #1e293b;
+  --secondary-foreground: #e2e8f0;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #e2e8f0;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --destructive-emphasis: #fee2e2;
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-emphasis: #dcfce7;
+  --success-container: #14532d;
+  --on-success-container: #dcfce7;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-emphasis: #fef3c7;
+  --warning-container: #78350f;
+  --on-warning-container: #fef3c7;
+  --info: #1d4ed8;
+  --info-foreground: #ffffff;
+  --info-emphasis: #dbeafe;
+  --info-container: #1e3a8a;
+  --on-info-container: #dbeafe;
+  --error-container: #7f1d1d;
+  --on-error-container: #fee2e2;
+  --foreground-secondary: #94a3b8;
+  --surface: #0b0f19;
+  --surface-hover: #182235;
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #c3c0ff;
+  --status-new: var(--info-container);
+  --status-new-foreground: var(--on-info-container);
+  --status-new-border: color-mix(in srgb, var(--info) 40%, var(--border));
+  --status-scheduled: var(--primary-container);
+  --status-scheduled-foreground: var(--on-primary-container);
+  --status-scheduled-border: color-mix(in srgb, var(--primary) 40%, var(--border));
+  --status-assigned: var(--primary-container);
+  --status-assigned-foreground: var(--on-primary-container);
+  --status-assigned-border: color-mix(in srgb, var(--primary) 40%, var(--border));
+  --status-en-route: var(--warning-container);
+  --status-en-route-foreground: var(--on-warning-container);
+  --status-en-route-border: color-mix(in srgb, var(--warning) 40%, var(--border));
+  --status-in-progress: var(--warning-container);
+  --status-in-progress-foreground: var(--on-warning-container);
+  --status-in-progress-border: color-mix(
+    in srgb,
+    var(--warning) 40%,
+    var(--border)
+  );
+  --status-completed: var(--success-container);
+  --status-completed-foreground: var(--on-success-container);
+  --status-completed-border: color-mix(in srgb, var(--success) 40%, var(--border));
+  --status-cancelled: var(--muted);
+  --status-cancelled-foreground: var(--muted-foreground);
+  --status-cancelled-border: var(--border);
+  --status-paid: var(--success-container);
+  --status-paid-foreground: var(--on-success-container);
+  --status-paid-border: color-mix(in srgb, var(--success) 40%, var(--border));
+  --status-overdue: var(--error-container);
+  --status-overdue-foreground: var(--on-error-container);
+  --status-overdue-border: color-mix(
+    in srgb,
+    var(--destructive) 40%,
+    var(--border)
+  );
+  --status-available: var(--success-container);
+  --status-available-foreground: var(--on-success-container);
+  --status-available-border: color-mix(in srgb, var(--success) 40%, var(--border));
+  --status-working: var(--warning-container);
+  --status-working-foreground: var(--on-warning-container);
+  --status-working-border: color-mix(in srgb, var(--warning) 40%, var(--border));
+  --status-offline: var(--muted);
+  --status-offline-foreground: var(--muted-foreground);
+  --status-offline-border: var(--border);
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f1f5f9;
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #e2e8f0;
+  --sidebar-border: #1e293b;
   --sidebar-ring: var(--ring);
+  --shadow-ambient: 0 8px 24px color-mix(in srgb, #000000 40%, transparent);
 }
 
 @layer base {
@@ -275,5 +326,10 @@
   }
   html {
     @apply font-sans;
+  }
+  .tabular-nums,
+  [data-mono] {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 }
