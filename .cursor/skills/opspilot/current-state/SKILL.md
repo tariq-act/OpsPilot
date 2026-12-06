@@ -78,7 +78,7 @@ Close the web gap for modules that already have backend APIs (invoices/payments,
 - Customers, service requests, jobs, technicians (list/detail/create dialogs)
 - Dispatch day board + schedule/assign flows
 - Technician My Work + job execution UI
-- Design-system showcase at `/design-system`
+- Design system: root `design.md` + tokens in `apps/web/app/globals.css` (indigo light-first); showcase at `/design-system`; HTML stickers in `components/`
 - TanStack Query + `lib/api` client with org headers
 
 ### In Progress
