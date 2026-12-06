@@ -46,6 +46,8 @@ export class ApiError extends Error {
 type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 
 interface RequestOptions {
+  credentials?: RequestCredentials;
+  cache?: RequestCache;
   signal?: AbortSignal;
   method?: HttpMethod;
   body?: unknown;
@@ -63,6 +65,8 @@ async function request<T>(
     headers: extraHeaders,
     next,
     signal,
+    credentials = "include",
+    cache,
   }: RequestOptions = {},
 ): Promise<T> {
   const url = `${API_BASE_URL}${path}`;
@@ -88,7 +92,8 @@ async function request<T>(
         : isFormData
           ? (body as FormData)
           : JSON.stringify(body),
-    credentials: "include",
+    credentials,
+    cache,
     signal,
     next,
   });

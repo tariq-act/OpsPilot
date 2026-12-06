@@ -37,6 +37,11 @@ export function setupSwagger(app: INestApplication): void {
     .addTag('Organizations', 'Business organizations and team membership')
     .addTag('Invitations', 'Accept a team invitation')
     .addTag('Customers', 'Organization customer records')
+    .addTag(
+      'Customer Portal',
+      'Customer-scoped self-service using expiring access links',
+    )
+    .addTag('Customer Portal Access', 'Owner/admin customer link management')
     .addTag('Service Requests', 'Customer service request intake')
     .addTag(
       'Jobs',

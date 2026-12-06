@@ -22,3 +22,5 @@ export * from './customer-notification.js';
 export * from './customer-follow-up.js';
 export * from './automation.js';
 export * from './audit-log.js';
+export * from './customer-portal.js';
+export * from './customer-job-feedback.js';

@@ -52,10 +52,7 @@ import { CustomerNotificationsService } from '../notifications/customer-notifica
 import { AutomationIngressService } from '../automation/automation-ingress.service.js';
 import { AuditAction, AuditEntityType } from '../audit/audit.actions.js';
 import { AuditService } from '../audit/audit.service.js';
-import {
-  FILE_STORAGE,
-  type FileStorage,
-} from '../storage/file-storage.js';
+import { FILE_STORAGE, type FileStorage } from '../storage/file-storage.js';
 import { canTransitionAssignmentStatus } from './assignment-status.js';
 import type {
   AssignTechniciansDto,
@@ -242,11 +239,7 @@ export class JobsService {
     private readonly audit: AuditService,
   ) {}
 
-  async create(
-    actorUserId: string,
-    organizationId: string,
-    dto: CreateJobDto,
-  ) {
+  async create(actorUserId: string, organizationId: string, dto: CreateJobDto) {
     await this.requireJobManager(organizationId, actorUserId);
 
     const customer = await findCustomerInOrganization(
@@ -307,7 +300,7 @@ export class JobsService {
         title: dto.title ?? request.title,
         description: dto.description ?? request.description,
         priority: dto.priority ?? mapServiceRequestPriority(request.priority),
-        location: dto.location ?? null,
+        location: dto.location ?? request.serviceAddress ?? null,
         estimatedDuration: dto.estimatedDuration ?? null,
         createdBy: actorUserId,
       });
@@ -373,7 +366,8 @@ export class JobsService {
       if (!isJobManagerRole(membership.role)) {
         throw new ForbiddenException({
           statusCode: 403,
-          message: 'Only owners, admins, and dispatchers can filter by technician',
+          message:
+            'Only owners, admins, and dispatchers can filter by technician',
           error: 'Forbidden',
         });
       }
@@ -627,11 +621,7 @@ export class JobsService {
     return { job: toJobDto(updated) };
   }
 
-  async softCancel(
-    actorUserId: string,
-    organizationId: string,
-    jobId: string,
-  ) {
+  async softCancel(actorUserId: string, organizationId: string, jobId: string) {
     await this.requireJobManager(organizationId, actorUserId);
 
     const existing = await findJobInOrganization(organizationId, jobId);
@@ -1575,11 +1565,7 @@ export class JobsService {
     return { note: toNoteDto(note) };
   }
 
-  async listNotes(
-    actorUserId: string,
-    organizationId: string,
-    jobId: string,
-  ) {
+  async listNotes(actorUserId: string, organizationId: string, jobId: string) {
     await this.requireJobViewerAccess(organizationId, actorUserId, jobId);
     const notes = await listNotesForJob(organizationId, jobId);
     return { notes: notes.map(toNoteDto) };
@@ -1670,11 +1656,7 @@ export class JobsService {
     }
   }
 
-  async listPhotos(
-    actorUserId: string,
-    organizationId: string,
-    jobId: string,
-  ) {
+  async listPhotos(actorUserId: string, organizationId: string, jobId: string) {
     await this.requireJobViewerAccess(organizationId, actorUserId, jobId);
     const photos = await listPhotosForJob(organizationId, jobId);
     return { photos: photos.map(toPhotoDto) };
@@ -1877,4 +1859,3 @@ function extensionForMime(mimeType: string): string {
       return '';
   }
 }
-
