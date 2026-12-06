@@ -1,0 +1,150 @@
+<!-- OpsPilot Design System — Table sticker sheet. Tokens from design.md -->
+<style>
+  .op-table-wrap {
+    overflow: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    font-family: Inter, system-ui, sans-serif;
+  }
+  .op-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
+    color: #0f172a;
+  }
+  .op-table th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    color: #475569;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 16px;
+  }
+  .op-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  .op-table tr:last-child td {
+    border-bottom: none;
+  }
+  .op-table .mono {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #475569;
+  }
+  .op-table-interactive tbody tr {
+    cursor: pointer;
+    transition: background-color 100ms ease-out;
+  }
+  .op-table-interactive tbody tr:hover {
+    background: #f8fafc;
+  }
+  .op-table-selectable tbody tr:has(input:checked) {
+    background: #e0e7ff;
+  }
+  .op-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #3525cd;
+  }
+  .op-status {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    background: #e0e7ff;
+    color: #1e1b4b;
+  }
+</style>
+
+<!-- COMPONENT: table-standard -->
+<div class="op-table-wrap">
+  <table class="op-table">
+    <thead>
+      <tr>
+        <th>Job</th>
+        <th>Customer</th>
+        <th>Status</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="mono">JOB-8841</td>
+        <td>Acme HVAC</td>
+        <td><span class="op-status">Scheduled</span></td>
+        <td class="mono">$420.00</td>
+      </tr>
+      <tr>
+        <td class="mono">JOB-8842</td>
+        <td>Northside Properties</td>
+        <td><span class="op-status">Assigned</span></td>
+        <td class="mono">$185.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- COMPONENT: table-interactive -->
+<div class="op-table-wrap">
+  <table class="op-table op-table-interactive">
+    <thead>
+      <tr>
+        <th>Technician</th>
+        <th>Jobs today</th>
+        <th>Availability</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr tabindex="0">
+        <td>Jordan Lee</td>
+        <td class="mono">4</td>
+        <td>Available</td>
+      </tr>
+      <tr tabindex="0">
+        <td>Sam Ortiz</td>
+        <td class="mono">6</td>
+        <td>Working</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- COMPONENT: table-selectable -->
+<div class="op-table-wrap">
+  <table class="op-table op-table-selectable">
+    <thead>
+      <tr>
+        <th><input type="checkbox" aria-label="Select all" /></th>
+        <th>Invoice</th>
+        <th>Customer</th>
+        <th>Due</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="checkbox" aria-label="Select INV-1042" checked /></td>
+        <td class="mono">INV-1042</td>
+        <td>Acme HVAC</td>
+        <td>Dec 5, 2026</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" aria-label="Select INV-1043" /></td>
+        <td class="mono">INV-1043</td>
+        <td>Northside Properties</td>
+        <td>Dec 8, 2026</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

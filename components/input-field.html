@@ -1,0 +1,80 @@
+<!-- OpsPilot Design System — Input Field sticker sheet. Tokens from design.md -->
+<style>
+  .op-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: Inter, system-ui, sans-serif;
+    max-width: 320px;
+  }
+  .op-field label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #0f172a;
+  }
+  .op-field-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .op-field input {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    transition: border-color 100ms ease-out, box-shadow 100ms ease-out;
+  }
+  .op-field input::placeholder {
+    color: #64748b;
+  }
+  .op-field input:focus-visible {
+    outline: none;
+    border-color: #3525cd;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #3525cd 30%, transparent);
+  }
+  .op-field-icon input {
+    padding-left: 36px;
+  }
+  .op-field-icon svg {
+    position: absolute;
+    left: 12px;
+    width: 16px;
+    height: 16px;
+    color: #64748b;
+    pointer-events: none;
+  }
+  .op-field-hint {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: #475569;
+  }
+</style>
+
+<!-- COMPONENT: input-field-text -->
+<div class="op-field">
+  <label for="customer-name">Customer name</label>
+  <div class="op-field-control">
+    <input id="customer-name" type="text" placeholder="Acme HVAC" />
+  </div>
+  <span class="op-field-hint">Shown on jobs and invoices</span>
+</div>
+
+<!-- COMPONENT: input-field-icon -->
+<div class="op-field op-field-icon">
+  <label for="job-search">Search jobs</label>
+  <div class="op-field-control">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input id="job-search" type="search" placeholder="Job ID or customer" />
+  </div>
+</div>

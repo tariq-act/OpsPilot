@@ -1,0 +1,71 @@
+<!-- OpsPilot Design System — Button sticker sheet. Tokens from design.md -->
+<style>
+  .op-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background-color 100ms ease-out, border-color 100ms ease-out,
+      color 100ms ease-out, box-shadow 100ms ease-out;
+  }
+  .op-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #3525cd 30%, transparent);
+    border-color: #3525cd;
+  }
+  .op-btn-primary {
+    background: #3525cd;
+    color: #ffffff;
+  }
+  .op-btn-primary:hover {
+    background: color-mix(in srgb, #3525cd 85%, #0f172a);
+  }
+  .op-btn-icon {
+    width: 36px;
+    padding: 0;
+    background: #ffffff;
+    border-color: #e2e8f0;
+    color: #0f172a;
+  }
+  .op-btn-icon:hover {
+    background: #f1f5f9;
+  }
+  .op-btn-with-icon {
+    background: #3525cd;
+    color: #ffffff;
+  }
+  .op-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+</style>
+
+<!-- COMPONENT: button-primary -->
+<button type="button" class="op-btn op-btn-primary">Create Job</button>
+
+<!-- COMPONENT: button-icon -->
+<button type="button" class="op-btn op-btn-icon" aria-label="More actions">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="5" r="1" />
+    <circle cx="12" cy="12" r="1" />
+    <circle cx="12" cy="19" r="1" />
+  </svg>
+</button>
+
+<!-- COMPONENT: button-with-icon -->
+<button type="button" class="op-btn op-btn-with-icon">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+  Assign Technician
+</button>
